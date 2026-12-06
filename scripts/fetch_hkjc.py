@@ -115,16 +115,28 @@ def scrape_racecard_day(page: Page) -> Optional[Dict[str, Any]]:
             class_text = class_m.group(1) if class_m else ""
             track = track_m.group(1) if track_m else "草地"
 
-            # 解析出賽馬匹表格
-            rows = page.eval_on_selector_all(
+            # 解析出賽馬匹表格（同時擷取官方馬名/騎師/練馬師超連結，避免 colspan 導致欄位移位）
+            rows_meta = page.eval_on_selector_all(
                 "table tr",
-                """trs => trs.map(tr => Array.from(tr.querySelectorAll('th,td')).map(td => td.innerText.trim()))""",
+                """trs => trs.map(tr => {
+                    const cells = Array.from(tr.querySelectorAll('th,td')).map(td => td.innerText.trim());
+                    const hLink = tr.querySelector('a[href*="horse"], a[href*="Horse"]');
+                    const jLink = tr.querySelector('a[href*="jockey"], a[href*="Jockey"]');
+                    const tLink = tr.querySelector('a[href*="trainer"], a[href*="Trainer"]');
+                    return {
+                        cells,
+                        horseLinkText: hLink ? hLink.innerText.trim() : "",
+                        jockeyLinkText: jLink ? jLink.innerText.trim() : "",
+                        trainerLinkText: tLink ? tLink.innerText.trim() : ""
+                    };
+                })""",
             )
             horses: List[Dict[str, Any]] = []
             header_idx = -1
             col_map: Dict[str, int] = {}
 
-            for idx, row in enumerate(rows):
+            for idx, rm in enumerate(rows_meta):
+                row = rm["cells"]
                 joined = " ".join(row)
                 if ("馬匹編號" in joined or "馬號" in joined) and "馬名" in joined and "負磅" in joined:
                     header_idx = idx
@@ -140,16 +152,24 @@ def scrape_racecard_day(page: Page) -> Optional[Dict[str, Any]]:
                                 return r[ci]
                     return default
 
-                for row in rows[header_idx + 1 :]:
+                for rm in rows_meta[header_idx + 1 :]:
+                    row = rm["cells"]
                     if len(row) < 6:
                         continue
-                    h_no = safe_int(get_col(row, ["馬匹編號", "馬號"]), 0)
+                    h_no = safe_int(row[0] if row[0].isdigit() else get_col(row, ["馬匹編號", "馬號"]), 0)
                     if h_no <= 0 or h_no > 14:
                         continue
-                    h_name = get_col(row, ["馬名"])
+                    # 優先使用馬會馬名連結文字，確保不會抓到數字或移位欄位
+                    raw_name = rm.get("horseLinkText") or get_col(row, ["馬名"])
+                    if not re.search(r"[\u4e00-\u9fff]{2,}", str(raw_name or "")):
+                        zh_cells = [c for c in row[1:6] if re.search(r"[\u4e00-\u9fff]{2,}", c)]
+                        raw_name = zh_cells[0] if zh_cells else ""
+                    if not raw_name:
+                        continue
+                    h_name = raw_name.strip()
                     brand = get_col(row, ["烙號"])
-                    if brand and brand not in h_name:
-                        h_name = f"{h_name} ({brand})"
+                    if brand and re.match(r"^[A-Z]\d{3}$", brand.strip()) and brand not in h_name:
+                        h_name = f"{h_name} ({brand.strip()})"
                     weight = safe_int(get_col(row, ["負磅"]), 126)
                     draw = safe_int(get_col(row, ["檔位"]), h_no)
                     rating = safe_int(get_col(row, ["評分"]), 50)
@@ -161,8 +181,8 @@ def scrape_racecard_day(page: Page) -> Optional[Dict[str, Any]]:
                     gear = get_col(row, ["配備"], "")
                     recent_form = get_col(row, ["6次近績", "近績"], "").replace("/", "-")
                     days_since = safe_int(get_col(row, ["上賽距今日數"]), 0)
-                    jockey_name = get_col(row, ["騎師"], "-")
-                    trainer_name = get_col(row, ["練馬師"], "-")
+                    jockey_name = rm.get("jockeyLinkText") or get_col(row, ["騎師"], "-")
+                    trainer_name = rm.get("trainerLinkText") or get_col(row, ["練馬師"], "-")
 
                     horses.append(
                         {
