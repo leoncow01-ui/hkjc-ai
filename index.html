@@ -11123,9 +11123,12 @@
           });
         }
 
-        const jName = liveH.jockey ? liveH.jockey.name : (baseH.jockey ? baseH.jockey.name : "");
+        const isValidZhName = (s) => /[\u4e00-\u9fff]{2,}/.test(String(s || "").trim());
+        const liveJName = liveH.jockey && isValidZhName(liveH.jockey.name) ? liveH.jockey.name : "";
+        const liveTName = liveH.trainer && isValidZhName(liveH.trainer.name) ? liveH.trainer.name : "";
+        const jName = liveJName || (baseH.jockey ? baseH.jockey.name : "");
         const jClean = String(jName || "").replace(/\([^)]*\)/g, "").trim();
-        const tName = liveH.trainer ? liveH.trainer.name : (baseH.trainer ? baseH.trainer.name : "");
+        const tName = liveTName || (baseH.trainer ? baseH.trainer.name : "");
 
         const fastG = mergedGallops.filter(g => g.type === "拍跳" || g.type === "單跳");
         const pairG = mergedGallops.filter(g => g.isPair);
@@ -11153,7 +11156,7 @@
         return {
           ...baseH,
           no: liveH.no,
-          name: liveH.name || baseH.name,
+          name: (isValidZhName(liveH.name) ? liveH.name : baseH.name) || liveH.name,
           weight: liveH.weight || baseH.weight,
           overweight: liveH.overweight !== undefined ? liveH.overweight : baseH.overweight,
           draw: liveH.draw || baseH.draw,
