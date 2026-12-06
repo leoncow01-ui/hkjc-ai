@@ -5545,7 +5545,7 @@
               if (savedDay && savedDay.id && Array.isArray(savedDay.races) && savedDay.races.length > 0) {
                 if (!mergedMap.has(savedDay.id)) {
                   mergedMap.set(savedDay.id, savedDay);
-                } else if (savedDay.isLiveCrawled || savedDay.isUserModified) {
+                } else if (savedDay.isUserModified && !mergedMap.get(savedDay.id).isVerifiedOfficial) {
                   const baseDay = mergedMap.get(savedDay.id);
                   baseDay.races = baseDay.races.map(br => {
                     const sr = savedDay.races.find(x => x.raceNo === br.raceNo);
@@ -11634,15 +11634,29 @@
         const mergedMap = new Map();
         (appState.raceDays || []).forEach(d => mergedMap.set(d.id, d));
 
+        const hasValidChineseRoster = (dayObj) => {
+          const allH = (dayObj && Array.isArray(dayObj.races)) ? dayObj.races.flatMap(r => r.horses || []) : [];
+          if (allH.length === 0) return false;
+          const validCnt = allH.filter(h => /[\u4e00-\u9fff]{2,}/.test(String(h.name || ""))).length;
+          return (validCnt / allH.length) >= 0.65;
+        };
+
         let addedOrUpdatedCount = 0;
         incomingDays.forEach(inDay => {
           if (!inDay || !inDay.id || !Array.isArray(inDay.races) || inDay.races.length === 0) return;
+          // 拒絕無效或馬名異常的爬蟲排位，絕不污染本地資料
+          if (!hasValidChineseRoster(inDay)) return;
           inDay.isLiveCrawled = true;
           if (!mergedMap.has(inDay.id)) {
             mergedMap.set(inDay.id, inDay);
             addedOrUpdatedCount++;
           } else {
             const existingDay = mergedMap.get(inDay.id);
+            // 若系統已內建完整官方核實排位與晨操（isVerifiedOfficial），絕不覆蓋排位內容，僅保留官方賽果同步
+            if (existingDay.isVerifiedOfficial) {
+              existingDay.syncedAt = inDay.syncedAt || existingDay.syncedAt;
+              return;
+            }
             const mergedRaces = inDay.races.map(ir => {
               const er = (existingDay.races || []).find(x => x.raceNo === ir.raceNo);
               return er ? mergeLiveRaceWithVerified(er, ir) : ir;
