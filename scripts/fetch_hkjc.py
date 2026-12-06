@@ -70,8 +70,8 @@ def infer_running_style(recent_form: str, draw: int) -> str:
 def scrape_racecard_day(page: Page) -> Optional[Dict[str, Any]]:
     """自動偵測並抓取馬會官網最新公布的排位表（全場次）。"""
     print("[1/3] 連線馬會排位表首頁...")
-    page.goto(RACECARD_URL, wait_until="networkidle", timeout=45000)
-    page.wait_for_timeout(1500)
+    page.goto(RACECARD_URL, wait_until="domcontentloaded", timeout=45000)
+    page.wait_for_timeout(3000)
 
     body_text = page.inner_text("body")
     date_info = parse_date_from_text(body_text)
@@ -100,7 +100,7 @@ def scrape_racecard_day(page: Page) -> Optional[Dict[str, Any]]:
     for r_no in race_nos:
         url = f"{RACECARD_URL}?racedate={racedate_param}&Racecourse={venue_code}&RaceNo={r_no}"
         try:
-            page.goto(url, wait_until="networkidle", timeout=35000)
+            page.goto(url, wait_until="domcontentloaded", timeout=35000)
             page.wait_for_timeout(900)
             r_text = page.inner_text("body")
 
@@ -233,8 +233,8 @@ def scrape_racecard_day(page: Page) -> Optional[Dict[str, Any]]:
 def scrape_latest_official_results(page: Page) -> Tuple[Optional[str], Dict[str, Any]]:
     """自動抓取馬會官網最新已完賽事的官方頭四名與派彩 (獨贏 / 連贏 / 位置Q)。"""
     print("[2/3] 連線馬會官方賽果頁...")
-    page.goto(RESULTS_URL, wait_until="networkidle", timeout=45000)
-    page.wait_for_timeout(1500)
+    page.goto(RESULTS_URL, wait_until="domcontentloaded", timeout=45000)
+    page.wait_for_timeout(3000)
 
     body_text = page.inner_text("body")
     date_info = parse_date_from_text(body_text)
@@ -261,7 +261,7 @@ def scrape_latest_official_results(page: Page) -> Tuple[Optional[str], Dict[str,
     for r_no in race_nos:
         url = f"{RESULTS_URL}?racedate={racedate_param}&Racecourse={venue_code}&RaceNo={r_no}"
         try:
-            page.goto(url, wait_until="networkidle", timeout=35000)
+            page.goto(url, wait_until="domcontentloaded", timeout=35000)
             page.wait_for_timeout(900)
             rows = page.eval_on_selector_all(
                 "table tr",
@@ -349,8 +349,16 @@ def main() -> None:
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         )
         page = context.new_page()
-        new_day = scrape_racecard_day(page)
-        res_day_id, res_map = scrape_latest_official_results(page)
+        new_day = None
+        res_day_id, res_map = None, {}
+        try:
+            new_day = scrape_racecard_day(page)
+        except Exception as exc:
+            print(f"⚠️ 排位抓取異常（不中斷排程）: {exc}")
+        try:
+            res_day_id, res_map = scrape_latest_official_results(page)
+        except Exception as exc:
+            print(f"⚠️ 賽果抓取異常（不中斷排程）: {exc}")
         browser.close()
 
     merge_and_save(args.out, new_day, res_day_id, res_map)
