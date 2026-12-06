@@ -342,38 +342,25 @@
           </div>
         </div>
 
-        <!-- Live Odds Drop (實時落飛監察) Bar -->
+        <!-- Live Odds Drop (實時落飛監察 — 純文字清單模式) -->
         <div id="liveOddsMonitorBar" class="bg-slate-950/80 border border-cyan-500/30 rounded-xl px-3 py-2 space-y-2 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2 min-w-0">
               <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 font-bold text-[11px] whitespace-nowrap">📡 實時落飛監察</span>
-              <span id="liveOddsStatusText" class="text-[11px] text-slate-400 truncate">本機執行 <code class="text-cyan-300">python live_odds_monitor.py</code> 後點擊右側開啟即時落飛偵測</span>
+              <span id="liveOddsStatusText" class="text-[11px] text-slate-400 truncate">本機執行 <code class="text-cyan-300">python live_odds_monitor.py</code> 後點擊右側開啟（純文字顯示獨贏／連贏／位置Q大額落飛）</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="btnToggleLiveOdds" onclick="toggleLiveOddsMonitor()" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition">📡 開啟落飛監察</button>
-              <button id="btnRefreshLiveOdds" onclick="fetchLiveOddsDropNow(true)" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[11px] transition">🔄 立即刷新</button>
-            </div>
-          </div>
-          <div id="liveOddsAlertsBox" class="hidden flex flex-wrap gap-1.5 pt-1 border-t border-slate-800/80"></div>
-          <!-- Real-Time Quinella (連贏 Q) & Quinella Place (位置Q PQ) Odds Matrix -->
-          <div id="liveQpqMatrixPanel" class="hidden pt-2 border-t border-slate-800/80 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-bold text-amber-300">📊 實時連贏 (Q) ＆ 位置Q (PQ) 賠率表</span>
-                <div class="inline-flex rounded-lg bg-slate-900 border border-slate-700 p-0.5 text-[10px]">
-                  <button id="btnQpqTabQ" onclick="setLiveQpqTab('Q')" class="px-2 py-0.5 rounded font-bold bg-amber-500 text-slate-950 transition">連贏 (Q)</button>
-                  <button id="btnQpqTabPQ" onclick="setLiveQpqTab('PQ')" class="px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white transition">位置Q (PQ)</button>
-                </div>
+              <div id="liveFeedFilterBtns" class="hidden inline-flex rounded-lg bg-slate-900 border border-slate-700 p-0.5 text-[10px]">
+                <button onclick="setLiveFeedFilter('ALL')" data-lf="ALL" class="px-2 py-0.5 rounded font-bold bg-cyan-500 text-slate-950">全部</button>
+                <button onclick="setLiveFeedFilter('WIN')" data-lf="WIN" class="px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white">獨贏</button>
+                <button onclick="setLiveFeedFilter('Q')" data-lf="Q" class="px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white">連贏</button>
+                <button onclick="setLiveFeedFilter('PQ')" data-lf="PQ" class="px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white">位置Q</button>
               </div>
-              <div id="liveQpqAiFocusStrip" class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono"></div>
-            </div>
-            <div id="liveQpqMatrixTableWrap" class="overflow-x-auto scrollbar-thin"></div>
-            <div class="flex flex-wrap items-center gap-3 text-[10px] text-slate-400">
-              <span><span class="inline-block w-2.5 h-2.5 rounded bg-rose-500/40 border border-rose-400 align-middle mr-1"></span>急落飛組合 (跌幅≥15%)</span>
-              <span><span class="inline-block w-2.5 h-2.5 rounded bg-amber-500/30 border border-amber-400 align-middle mr-1"></span>AI 推薦三駒互串組合</span>
-              <span><span class="inline-block w-2.5 h-2.5 rounded bg-cyan-500/20 border border-cyan-400/50 align-middle mr-1"></span>熱門低倍組合</span>
+              <button id="btnToggleLiveOdds" onclick="toggleLiveOddsMonitor()" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition">📡 開啟落飛監察</button>
+              <button id="btnRefreshLiveOdds" onclick="fetchLiveOddsDropNow(true)" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[11px] transition">🔄 刷新</button>
             </div>
           </div>
+          <div id="liveOddsTextFeedBox" class="hidden pt-1.5 border-t border-slate-800/80 space-y-1 font-mono text-[12px] max-h-[210px] overflow-y-auto scrollbar-thin"></div>
         </div>
 
         <!-- Top Picks Grid (Top 3 AI Recommended Horses: #1, #2, #3) -->
@@ -7476,7 +7463,7 @@
     }
 
     // ========================================================================
-    // 實時落飛監察控制器 (連線本機 live_odds_monitor.py: http://127.0.0.1:8787)
+    // 實時落飛監察控制器 — 純文字清單模式 (例如：位置Q 4號 我最好+8號 堅多福 50,000)
     // ========================================================================
     const _liveOddsState = {
       enabled: false,
@@ -7484,185 +7471,111 @@
       endpoint: "http://127.0.0.1:8787",
       raceKey: "",
       horses: {},
-      alerts: [],
-      qinMatrix: {},
-      qplMatrix: {},
-      topQin: [],
-      topQpl: [],
-      qpqTab: "Q",
+      textFeed: [],
+      filter: "ALL",
+      winPoolTotal: 0,
+      poolIsLive: false,
       updatedAt: "",
       demo: false,
       lastError: ""
     };
 
-    function setLiveQpqTab(tab) {
-      _liveOddsState.qpqTab = tab === "PQ" ? "PQ" : "Q";
+    function setLiveFeedFilter(f) {
+      _liveOddsState.filter = f || "ALL";
       const race = getCurrentRace();
       if (race) renderLiveOddsMonitorUI(race, computeRaceAiPredictions(race));
-    }
-
-    function renderLiveQpqMatrix(race, ranked) {
-      const panel = document.getElementById("liveQpqMatrixPanel");
-      const wrap = document.getElementById("liveQpqMatrixTableWrap");
-      const focusStrip = document.getElementById("liveQpqAiFocusStrip");
-      const btnQ = document.getElementById("btnQpqTabQ");
-      const btnPQ = document.getElementById("btnQpqTabPQ");
-      if (!panel || !wrap) return;
-
-      const isQ = _liveOddsState.qpqTab !== "PQ";
-      const matrix = isQ ? (_liveOddsState.qinMatrix || {}) : (_liveOddsState.qplMatrix || {});
-      const hasData = Object.keys(matrix).length > 0;
-      if (!_liveOddsState.enabled || _liveOddsState.lastError || !hasData) {
-        panel.classList.add("hidden");
-        return;
-      }
-      panel.classList.remove("hidden");
-
-      if (btnQ && btnPQ) {
-        btnQ.className = isQ
-          ? "px-2 py-0.5 rounded font-bold bg-amber-500 text-slate-950 transition"
-          : "px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white transition";
-        btnPQ.className = !isQ
-          ? "px-2 py-0.5 rounded font-bold bg-emerald-500 text-slate-950 transition"
-          : "px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white transition";
-      }
-
-      const top3Nos = (ranked || []).slice(0, 3).map(x => Number(x.horse.no));
-      const aiPairKeys = new Set();
-      for (let i = 0; i < top3Nos.length; i++) {
-        for (let j = i + 1; j < top3Nos.length; j++) {
-          const lo = Math.min(top3Nos[i], top3Nos[j]);
-          const hi = Math.max(top3Nos[i], top3Nos[j]);
-          aiPairKeys.add(`${lo}-${hi}`);
-        }
-      }
-
-      // Render AI Top-3 pair quick focus badges
-      if (focusStrip) {
-        const focusHtml = Array.from(aiPairKeys).map(pk => {
-          const cell = matrix[pk];
-          if (!cell) return "";
-          const dp = cell.dropPct || 0;
-          const dropTag = dp >= 10 ? ` <span class="text-rose-300 font-bold">(-${dp}%)</span>` : "";
-          return `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-200">AI #${pk.replace("-", "×#")} <strong>${cell.cur}</strong>${dropTag}</span>`;
-        }).filter(Boolean).join("");
-        focusStrip.innerHTML = focusHtml || "";
-      }
-
-      const nos = (race && race.horses ? race.horses : []).map(h => Number(h.no)).sort((a, b) => a - b);
-      const nameMap = {};
-      (race && race.horses ? race.horses : []).forEach(h => { nameMap[Number(h.no)] = h.name.split(" ")[0]; });
-      const hotThreshold = isQ ? 18 : 6.5;
-
-      let html = `<table class="w-full border-collapse text-center font-mono text-[10px] select-none"><thead><tr>`;
-      html += `<th class="p-1 bg-slate-900 border border-slate-800 text-amber-300 font-bold">${isQ ? "Q" : "PQ"}</th>`;
-      nos.forEach(colNo => {
-        const isTop3 = top3Nos.includes(colNo);
-        html += `<th class="p-1 bg-slate-900 border border-slate-800 ${isTop3 ? "text-amber-300 font-extrabold" : "text-slate-300"}" title="#${colNo} ${nameMap[colNo] || ""}">${colNo}</th>`;
-      });
-      html += `</tr></thead><tbody>`;
-
-      nos.forEach(rowNo => {
-        const isRowTop3 = top3Nos.includes(rowNo);
-        html += `<tr><th class="p-1 bg-slate-900 border border-slate-800 ${isRowTop3 ? "text-amber-300 font-extrabold" : "text-slate-300"}" title="#${rowNo} ${nameMap[rowNo] || ""}">${rowNo}</th>`;
-        nos.forEach(colNo => {
-          if (colNo <= rowNo) {
-            html += `<td class="p-1 bg-slate-950/60 border border-slate-800/50 text-slate-700">${colNo === rowNo ? "—" : ""}</td>`;
-          } else {
-            const pk = `${rowNo}-${colNo}`;
-            const cell = matrix[pk];
-            if (!cell) {
-              html += `<td class="p-1 bg-slate-950/40 border border-slate-800/60 text-slate-600">-</td>`;
-            } else {
-              const isDrop = (cell.dropPct || 0) >= 15;
-              const isAiPair = aiPairKeys.has(pk);
-              const isHot = cell.cur <= hotThreshold;
-              let cls = "bg-slate-900/60 text-slate-300 border-slate-800/80";
-              if (isDrop) cls = "bg-rose-500/30 text-rose-100 border-rose-400/70 font-extrabold";
-              else if (isAiPair) cls = "bg-amber-500/20 text-amber-200 border-amber-400/60 font-bold";
-              else if (isHot) cls = "bg-cyan-500/15 text-cyan-200 border-cyan-400/40 font-semibold";
-              const tip = `#${rowNo} ${nameMap[rowNo] || ""} × #${colNo} ${nameMap[colNo] || ""} ｜ ${isQ ? "連贏Q" : "位置Q"}：${cell.open} ➔ ${cell.cur} (${cell.dropPct >= 0 ? "-" : "+"}${Math.abs(cell.dropPct)}%)`;
-              html += `<td class="p-1 border ${cls}" title="${tip}">${cell.cur}${isDrop ? "↓" : ""}</td>`;
-            }
-          }
-        });
-        html += `</tr>`;
-      });
-      html += `</tbody></table>`;
-      wrap.innerHTML = html;
     }
 
     function buildLiveOddsInlineBadgeHtml(horseNo) {
       if (!_liveOddsState.enabled) return "";
       const info = _liveOddsState.horses && _liveOddsState.horses[String(horseNo)];
       if (!info) return "";
+      const bigTag = info.isBigMoney100k ? ` · 💰+${info.estInflowWan}` : "";
       if (info.alertLevel === "STRONG") {
-        return `<span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-extrabold text-[10px]" title="${info.note}">🔥急落飛 ${info.winOdds} (-${info.dropPct}%)</span>`;
+        return `<span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-extrabold text-[10px]">🔥急落飛 ${info.winOdds} (-${info.dropPct}%${bigTag})</span>`;
       }
       if (info.alertLevel === "MEDIUM") {
-        return `<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/50 font-bold text-[10px]" title="${info.note}">📉${info.winOdds} (-${info.dropPct}%)</span>`;
+        return `<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/50 font-bold text-[10px]">📉${info.winOdds} (-${info.dropPct}%${bigTag})</span>`;
       }
-      return `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono text-[10px]" title="${info.note}">賠 ${info.winOdds}</span>`;
+      return `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono text-[10px]">賠 ${info.winOdds}</span>`;
     }
 
     function renderLiveOddsMonitorUI(race, ranked) {
       const statusEl = document.getElementById("liveOddsStatusText");
       const btnToggle = document.getElementById("btnToggleLiveOdds");
       const btnRefresh = document.getElementById("btnRefreshLiveOdds");
-      const alertsBox = document.getElementById("liveOddsAlertsBox");
+      const filterWrap = document.getElementById("liveFeedFilterBtns");
+      const feedBox = document.getElementById("liveOddsTextFeedBox");
       if (!statusEl || !btnToggle) return;
 
       if (!_liveOddsState.enabled) {
         btnToggle.textContent = "📡 開啟落飛監察";
         btnToggle.className = "px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition";
         if (btnRefresh) btnRefresh.classList.add("hidden");
-        if (alertsBox) { alertsBox.classList.add("hidden"); alertsBox.innerHTML = ""; }
-        statusEl.innerHTML = '本機執行 <code class="text-cyan-300">python live_odds_monitor.py</code> 後點擊右側開啟即時落飛偵測';
+        if (filterWrap) filterWrap.classList.add("hidden");
+        if (feedBox) { feedBox.classList.add("hidden"); feedBox.innerHTML = ""; }
+        statusEl.innerHTML = '本機執行 <code class="text-cyan-300">python live_odds_monitor.py</code> 後點擊右側開啟（純文字顯示獨贏／連贏／位置Q大額落飛）';
         return;
       }
 
       btnToggle.textContent = "⏹ 停止落飛監察";
       btnToggle.className = "px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white font-bold text-[11px] transition";
       if (btnRefresh) btnRefresh.classList.remove("hidden");
+      if (filterWrap) {
+        filterWrap.classList.remove("hidden");
+        filterWrap.querySelectorAll("button[data-lf]").forEach(b => {
+          const active = b.getAttribute("data-lf") === _liveOddsState.filter;
+          b.className = active
+            ? "px-2 py-0.5 rounded font-bold bg-cyan-500 text-slate-950"
+            : "px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white";
+        });
+      }
 
       if (_liveOddsState.lastError) {
-        statusEl.innerHTML = `<span class="text-rose-300">⚠️ 未連上本機監察服務 (${_liveOddsState.lastError}) — 請確認已執行 <code class="text-cyan-300">python live_odds_monitor.py</code></span>`;
-        if (alertsBox) alertsBox.classList.add("hidden");
+        statusEl.innerHTML = `<span class="text-rose-300">⚠️ 未連上本機監察服務 (${_liveOddsState.lastError}) — 請先執行 <code class="text-cyan-300">python live_odds_monitor.py</code></span>`;
+        if (feedBox) feedBox.classList.add("hidden");
         return;
       }
 
       const modeTag = _liveOddsState.demo ? "模擬測試中" : "實時連線中";
-      const cnt = Object.keys(_liveOddsState.horses || {}).length;
-      statusEl.innerHTML = `<span class="text-emerald-300 font-semibold">● ${modeTag}</span> ｜ 最後更新：${_liveOddsState.updatedAt || "-"} ｜ 已監察 ${cnt} 駒（每 5 秒極速刷新）`;
+      statusEl.innerHTML = `<span class="text-emerald-300 font-semibold">● ${modeTag}</span> ｜ 更新：${_liveOddsState.updatedAt || "-"} ｜ 每 5 秒刷新（彩池推算注碼）`;
 
-      if (alertsBox) {
+      if (feedBox) {
+        const nameMap = {};
+        (race && race.horses ? race.horses : []).forEach(h => {
+          nameMap[Number(h.no)] = String(h.name || "").split(" ")[0];
+        });
         const killSet = new Set((ranked || []).filter(x => x.isKillHorse).map(x => Number(x.horse.no)));
-        const aiTop3Set = new Set((ranked || []).slice(0, 3).map(x => Number(x.horse.no)));
-        const horseNameMap = {};
-        (race && race.horses ? race.horses : []).forEach(h => { horseNameMap[Number(h.no)] = h.name.split(" ")[0]; });
+        const items = (_liveOddsState.textFeed || []).filter(it => _liveOddsState.filter === "ALL" || it.poolType === _liveOddsState.filter);
 
-        if (!_liveOddsState.alerts || _liveOddsState.alerts.length === 0) {
-          alertsBox.classList.remove("hidden");
-          alertsBox.innerHTML = `<span class="text-[11px] text-slate-400">目前未見明顯急落飛（跌幅 ≥ 12% 或位置異常重飛會自動跳出警報）</span>`;
+        feedBox.classList.remove("hidden");
+        if (items.length === 0) {
+          feedBox.innerHTML = `<div class="text-[11px] text-slate-400 py-1">目前未偵測到明顯大額落飛，系統正每 5 秒持續監察中...</div>`;
         } else {
-          alertsBox.classList.remove("hidden");
-          alertsBox.innerHTML = _liveOddsState.alerts.map(a => {
-            const isKill = killSet.has(a.no);
-            const isTop3 = aiTop3Set.has(a.no);
-            const hName = horseNameMap[a.no] || "";
-            const cls = (a.alertLevel === "STRONG" || isKill)
-              ? "bg-rose-500/20 text-rose-200 border-rose-400/50"
-              : "bg-amber-500/15 text-amber-200 border-amber-400/40";
-            return `<span onclick="openDetailModal(${a.no})" class="cursor-pointer px-2 py-0.5 rounded-lg border font-mono text-[11px] flex items-center gap-1 ${cls}">
-              <strong>${a.alertLabel} #${a.no} ${hName}</strong>
-              <span>(${a.note})</span>
-              ${isKill ? '<span class="px-1 rounded bg-rose-500 text-white text-[9px] font-extrabold">🚨博殺+落飛</span>' : ''}
-              ${isTop3 ? '<span class="px-1 rounded bg-amber-400 text-slate-950 text-[9px] font-extrabold">AI三甲</span>' : ''}
-            </span>`;
+          feedBox.innerHTML = items.map(it => {
+            const hNos = it.horses || [];
+            const horsePhrase = hNos.map(n => `${n}號 ${nameMap[n] || ""}`.trim()).join("+");
+            const amtStr = Number(it.amountHkd || 0).toLocaleString("en-US");
+            const hasKill = hNos.some(n => killSet.has(n));
+            const poolCls = it.poolType === "WIN"
+              ? "text-rose-300"
+              : (it.poolType === "Q" ? "text-amber-300" : "text-emerald-300");
+            const rowCls = it.isBig100k
+              ? "bg-rose-950/45 border-rose-500/40 text-white"
+              : "bg-slate-900/70 border-slate-800 text-slate-200";
+            return `<div onclick="openDetailModal(${hNos[0] || 1})" class="cursor-pointer px-2.5 py-1.5 rounded-lg border ${rowCls} hover:border-cyan-400/50 transition flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-extrabold ${poolCls}">${it.poolLabel}</span>
+                <span class="font-bold text-white">${horsePhrase}</span>
+                <span class="font-extrabold text-amber-300">${amtStr}</span>
+                ${it.isBig100k ? '<span class="px-1 py-0.2 rounded bg-rose-500 text-white text-[9px] font-extrabold">10萬+</span>' : ''}
+                ${hasKill ? '<span class="px-1 py-0.2 rounded bg-orange-500 text-slate-950 text-[9px] font-extrabold">🔥博殺</span>' : ''}
+              </div>
+              <span class="text-[10px] text-slate-400">賠率 ${it.openOdds} ➔ ${it.curOdds} (-${it.dropPct}%) · ${it.timeStr || ""}</span>
+            </div>`;
           }).join("");
         }
       }
-      renderLiveQpqMatrix(race, ranked);
     }
 
     async function fetchLiveOddsDropNow(force = false) {
@@ -7677,11 +7590,9 @@
         const data = await resp.json();
         _liveOddsState.raceKey = data.raceKey || "";
         _liveOddsState.horses = data.horses || {};
-        _liveOddsState.alerts = data.alerts || [];
-        _liveOddsState.qinMatrix = data.qinMatrix || {};
-        _liveOddsState.qplMatrix = data.qplMatrix || {};
-        _liveOddsState.topQin = data.topQin || [];
-        _liveOddsState.topQpl = data.topQpl || [];
+        _liveOddsState.textFeed = data.textFeed || [];
+        _liveOddsState.winPoolTotal = data.winPoolTotal || 0;
+        _liveOddsState.poolIsLive = Boolean(data.poolIsLive);
         _liveOddsState.updatedAt = data.updatedAt || "";
         _liveOddsState.demo = Boolean(data.demo);
         _liveOddsState.lastError = data.lastError || "";
@@ -7703,7 +7614,7 @@
         _liveOddsState.timerId = setInterval(() => fetchLiveOddsDropNow(false), 5000);
       } else {
         _liveOddsState.horses = {};
-        _liveOddsState.alerts = [];
+        _liveOddsState.textFeed = [];
         _liveOddsState.lastError = "";
         if (race) renderAiPredictionPanel(race);
       }
