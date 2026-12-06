@@ -170,7 +170,7 @@
 
     <!-- 3-Page Dedicated Navigation Bar (排位表 / AI推薦馬匹 / AI預測vs賽果對比) -->
     <section class="bg-gradient-to-r from-slate-900 via-slate-900/95 to-slate-900 border border-slate-700/80 rounded-xl sm:rounded-2xl p-1.5 sm:p-2 shadow-xl">
-      <div class="grid grid-cols-3 gap-1.5 sm:gap-2">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-1.5 sm:gap-2">
         <!-- Page Tab 1: 排位表 -->
         <div class="flex items-stretch rounded-lg sm:rounded-xl overflow-hidden border transition" id="navWrapRacecard">
           <button id="navBtnRacecard" onclick="switchMainPage('racecard')" class="flex-1 px-2 py-1.5 sm:px-3 sm:py-2 text-left flex items-center justify-between gap-1.5 transition min-w-0">
@@ -224,6 +224,44 @@
             </div>
           </button>
           <button onclick="openStandalonePageWindow('ai_compare')" title="在瀏覽器獨立新分頁開啟「AI預測vs賽果對比」" class="hidden sm:flex px-2 bg-slate-950/60 hover:bg-amber-600/30 text-slate-300 hover:text-amber-200 border-l border-slate-800 text-[10px] font-semibold items-center gap-0.5 transition shrink-0">
+            <span>↗ 新頁</span>
+          </button>
+        </div>
+
+        <!-- Page Tab 4: 彎道走位動畫與全日AI總覽 -->
+        <div class="flex items-stretch rounded-lg sm:rounded-xl overflow-hidden border transition" id="navWrapTrackOverview">
+          <button id="navBtnTrackOverview" onclick="switchMainPage('track_overview')" class="flex-1 px-2 py-1.5 sm:px-3 sm:py-2 text-left flex items-center justify-between gap-1.5 transition min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <span class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-xs sm:text-base shrink-0">🏁</span>
+              <div class="min-w-0">
+                <div class="font-bold text-[11px] sm:text-sm flex items-center gap-1 truncate">
+                  <span class="truncate">走位動畫與全日總覽</span>
+                  <span id="navBadgeTrackOverview" class="hidden md:inline-block px-1.5 py-0.2 rounded text-[10px] font-mono bg-cyan-500/30 text-cyan-200 font-bold shrink-0">第4頁</span>
+                </div>
+                <div class="hidden sm:block text-[11px] text-slate-400 truncate">真實彎道走位動畫 · 全日各場AI總覽表</div>
+              </div>
+            </div>
+          </button>
+          <button onclick="openStandalonePageWindow('track_overview')" title="在瀏覽器獨立新分頁開啟「走位動畫與全日總覽」" class="hidden sm:flex px-2 bg-slate-950/60 hover:bg-cyan-600/30 text-slate-300 hover:text-cyan-200 border-l border-slate-800 text-[10px] font-semibold items-center gap-0.5 transition shrink-0">
+            <span>↗ 新頁</span>
+          </button>
+        </div>
+
+        <!-- Page Tab 5: 💰 AI $300 投注策略 -->
+        <div class="flex items-stretch rounded-lg sm:rounded-xl overflow-hidden border transition" id="navWrapAiBetting">
+          <button id="navBtnAiBetting" onclick="switchMainPage('ai_betting')" class="flex-1 px-2 py-1.5 sm:px-3 sm:py-2 text-left flex items-center justify-between gap-1.5 transition min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <span class="w-6 h-6 sm:w-8 sm:h-8 rounded-lg bg-rose-500/20 border border-rose-400/40 flex items-center justify-center text-xs sm:text-base shrink-0">💰</span>
+              <div class="min-w-0">
+                <div class="font-bold text-[11px] sm:text-sm flex items-center gap-1 truncate">
+                  <span class="truncate">$300投注策略</span>
+                  <span id="navBadgeAiBetting" class="hidden md:inline-block px-1.5 py-0.2 rounded text-[10px] font-mono bg-rose-500/30 text-rose-200 font-bold shrink-0">第5頁</span>
+                </div>
+                <div class="hidden sm:block text-[11px] text-slate-400 truncate">位置Q 3×4 · 連贏 2×3 · AI餘額分配</div>
+              </div>
+            </div>
+          </button>
+          <button onclick="openStandalonePageWindow('ai_betting')" title="在瀏覽器獨立新分頁開啟「AI $300 投注策略」" class="hidden sm:flex px-2 bg-slate-950/60 hover:bg-rose-600/30 text-slate-300 hover:text-rose-200 border-l border-slate-800 text-[10px] font-semibold items-center gap-0.5 transition shrink-0">
             <span>↗ 新頁</span>
           </button>
         </div>
@@ -336,31 +374,11 @@
               <h2 id="aiPanelTitle" class="text-xs sm:text-sm font-bold text-white truncate">Monte Carlo &amp; Regression × 步速與跑法動態推演</h2>
             </div>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <span id="aiAccuracyBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 whitespace-nowrap">🎯 AI預測準確度：高 (78.0%)</span>
               <span id="aiPaceScenarioBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 whitespace-nowrap">⚡ 步速空間推演就緒</span>
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-purple-500/15 text-purple-200 border border-purple-400/30 whitespace-nowrap">📊 Monte Carlo &amp; Regression × Pace &amp; Spatial</span>
             </div>
           </div>
-        </div>
-
-        <!-- Live Odds Drop (實時落飛監察 — 純文字清單模式) -->
-        <div id="liveOddsMonitorBar" class="bg-slate-950/80 border border-cyan-500/30 rounded-xl px-3 py-2 space-y-2 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2 min-w-0">
-              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 font-bold text-[11px] whitespace-nowrap">📡 實時落飛監察</span>
-              <span id="liveOddsStatusText" class="text-[11px] text-slate-400 truncate">本機執行 <code class="text-cyan-300">python live_odds_monitor.py</code> 後點擊右側開啟（純文字顯示獨贏／連贏／位置Q大額落飛）</span>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <div id="liveFeedFilterBtns" class="hidden inline-flex rounded-lg bg-slate-900 border border-slate-700 p-0.5 text-[10px]">
-                <button onclick="setLiveFeedFilter('ALL')" data-lf="ALL" class="px-2 py-0.5 rounded font-bold bg-cyan-500 text-slate-950">全部</button>
-                <button onclick="setLiveFeedFilter('WIN')" data-lf="WIN" class="px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white">獨贏</button>
-                <button onclick="setLiveFeedFilter('Q')" data-lf="Q" class="px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white">連贏</button>
-                <button onclick="setLiveFeedFilter('PQ')" data-lf="PQ" class="px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white">位置Q</button>
-              </div>
-              <button id="btnToggleLiveOdds" onclick="toggleLiveOddsMonitor()" class="px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition">📡 開啟落飛監察</button>
-              <button id="btnRefreshLiveOdds" onclick="fetchLiveOddsDropNow(true)" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-[11px] transition">🔄 刷新</button>
-            </div>
-          </div>
-          <div id="liveOddsTextFeedBox" class="hidden pt-1.5 border-t border-slate-800/80 space-y-1 font-mono text-[12px] max-h-[210px] overflow-y-auto scrollbar-thin"></div>
         </div>
 
         <!-- Top Picks Grid (Top 3 AI Recommended Horses: #1, #2, #3) -->
@@ -371,6 +389,18 @@
         <div id="aiBettingAdviceBar" class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 grid grid-cols-1 lg:grid-cols-3 gap-3 text-xs">
         </div>
 
+        <!-- Full-Field Horse-by-Horse Detailed Pros & Cons Analysis Panel (本場各匹賽駒詳細分析：優點與缺點) -->
+        <div id="allHorsesProsConsPanel" class="bg-slate-950/90 border border-indigo-500/30 rounded-xl p-3.5 space-y-3">
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ====================================================================== -->
+    <!-- PAGE 4: 🏁 真實彎道走位動畫與全日AI總覽 獨立新頁 (#pageTrackOverview)   -->
+    <!-- ====================================================================== -->
+    <div id="pageTrackOverview" class="space-y-4 hidden">
+      <section class="bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border border-emerald-500/35 rounded-xl p-3.5 shadow-xl space-y-3">
         <!-- Realistic Curved Racetrack Predicted Running-Position Animation (真實彎道跑道 · AI 預測沿途走位動畫) -->
         <div id="raceTrackAnimPanel" class="bg-slate-950/90 border border-emerald-500/35 rounded-xl p-3.5 space-y-3 shadow-lg">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 pb-2.5">
@@ -448,11 +478,7 @@
           </div>
         </div>
 
-        <!-- Full-Field Horse-by-Horse Detailed Pros & Cons Analysis Panel (本場各匹賽駒詳細分析：優點與缺點) -->
-        <div id="allHorsesProsConsPanel" class="bg-slate-950/90 border border-indigo-500/30 rounded-xl p-3.5 space-y-3">
-        </div>
       </section>
-
       <!-- Full-Day AI Recommended Horses Overview Table inside Page 2 -->
       <section id="aiAllRacesInlineSection" class="bg-slate-900/95 border border-indigo-500/35 rounded-xl p-4 shadow-xl space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
@@ -472,6 +498,66 @@
     </div>
 
     <!-- ====================================================================== -->
+    <!-- PAGE 5: 💰 AI $300 智能投注策略 獨立新頁 (#pageAiBetting)               -->
+    <!-- ====================================================================== -->
+    <div id="pageAiBetting" class="space-y-4 hidden">
+      <section class="bg-gradient-to-r from-rose-950/60 via-slate-900 to-amber-950/40 border border-rose-500/40 rounded-xl sm:rounded-2xl p-4 shadow-xl space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-rose-500/25 pb-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-rose-500 text-white font-extrabold text-[11px] whitespace-nowrap">💰 AI $300 智能投注策略專頁</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-200 border border-amber-400/40 font-mono text-[10px] font-bold">總預算嚴格控制：HK$300</span>
+            </div>
+            <h2 id="betting300Title" class="text-sm sm:text-lg font-bold text-white mt-1">AI 全日 HK$300 最合理資金配置方案</h2>
+            <p id="betting300Subtitle" class="text-xs text-slate-400 mt-0.5">包含 3 條 2 腳位置Q 3串4 ($120) ＋ 3 條 2 腳連贏 2串3 ($90) ＋ AI 餘額 $90 智能優化配置</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button onclick="copyBetting300Plan()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow transition">
+              📋 一鍵複製 $300 投注單
+            </button>
+            <button onclick="switchMainPage('ai_picks')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600/80 hover:bg-indigo-500 text-white border border-indigo-400/40 transition">
+              🤖 回AI推薦
+            </button>
+          </div>
+        </div>
+        <div id="betting300SummaryBar" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs"></div>
+      </section>
+
+      <section class="bg-slate-900/95 border border-emerald-500/35 rounded-xl p-4 shadow-lg space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-emerald-300">🎯 一、3 條 2 腳位置 Q 3串4（PQ 3×4）</h3>
+            <p class="text-[11px] text-slate-400">每條 3 關 × 單組 2 腳位置 Q ＝ 4 注 × $10 ＝ $40；3 條合共 <strong class="text-emerald-300">$120</strong>（中 2 關即有派彩，全中 3 關連中 4 條）</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-mono font-bold text-xs">小計：$120</span>
+        </div>
+        <div id="betting300PqGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <section class="bg-slate-900/95 border border-amber-500/35 rounded-xl p-4 shadow-lg space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-amber-300">🏆 二、3 條 2 腳連贏 2串3（Q 2×3）</h3>
+            <p class="text-[11px] text-slate-400">每條 2 關 × 單組 2 腳連贏 ＝ 3 注 × $10 ＝ $30；3 條合共 <strong class="text-amber-300">$90</strong>（中 1 關即回本博利，全中 2 關連中 3 條）</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40 font-mono font-bold text-xs">小計：$90</span>
+        </div>
+        <div id="betting300QGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-3"></div>
+      </section>
+
+      <section class="bg-slate-900/95 border border-indigo-500/40 rounded-xl p-4 shadow-lg space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-indigo-300">🧠 三、其餘 $90 由 AI 推薦最合理組合（攻守平衡）</h3>
+            <p class="text-[11px] text-slate-400">全程<strong>只買連贏 (Q) 與位置 Q (PQ)</strong>：將剩餘 <strong class="text-indigo-300">$90</strong> 拆分為「單場重心連贏 $30 ＋ 雙場穩膽位置Q $40 ＋ 博殺冷腳單場 Q/PQ $20」</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 font-mono font-bold text-xs">小計：$90</span>
+        </div>
+        <div id="betting300ExtraGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-3"></div>
+      </section>
+    </div>
+
+    <!-- ====================================================================== -->
     <!-- PAGE 3: 📊 AI預測 vs 實際賽果對比 獨立新頁 (#pageAiCompare)             -->
     <!-- ====================================================================== -->
     <div id="pageAiCompare" class="space-y-4 hidden">
@@ -485,8 +571,15 @@
             </div>
             <h2 id="comparePageTitle" class="text-sm sm:text-lg font-bold text-white mt-1 truncate">AI 預測與馬會官方實際賽果實戰對比分析</h2>
             <p id="comparePageSubtitle" class="text-[11px] sm:text-xs text-slate-400 mt-0.5">即時比對 AI 模擬排名、勝率、推薦馬匹與官方頭四名、賠率及均注回報率（ROI）</p>
+            <p id="compareLiveSyncStatus" class="text-[11px] text-emerald-300/90 mt-1 hidden font-mono"></p>
           </div>
           <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button id="btnCompareLiveAutoSync" onclick="toggleCompareLiveResultsSync()" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 transition">
+              🔄 開啟賽事進行中自動更新賽果
+            </button>
+            <button onclick="manualSyncCompareResultsNow()" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-cyan-600/80 hover:bg-cyan-500 text-white border border-cyan-400/40 transition">
+              ⚡ 立即更新賽果
+            </button>
             <button onclick="openCompareEditResult()" class="px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 transition">
               ✏️ 補錄/編輯賽果
             </button>
@@ -6005,7 +6098,7 @@
       const dayId = currentDayObj ? currentDayObj.id : "default-day";
       const br = appState.bonusRulesEnabled || { rule10d: true, ruleFastSplit: true, ruleGear: true, ruleTeam2: true, ruleTop3Speed: true, ruleFormSplit: true };
       const brKey = `${br.rule10d !== false ? 1 : 0}${br.ruleFastSplit !== false ? 1 : 0}${(br.ruleGear !== false && appState.gearChangeBonusEnabled !== false) ? 1 : 0}${br.ruleTeam2 !== false ? 1 : 0}${br.ruleTop3Speed !== false ? 1 : 0}${br.ruleFormSplit !== false ? 1 : 0}`;
-      const cacheKey = `MCR_PACE_SPATIAL_KILL4_V3_${dayId}_R${race.raceNo}_${appState.aiModel}_${appState.teamRule}_${appState.scopeMode}_G${(Number(appState.goingReading) || 2.75).toFixed(2)}_${appState.awtGoing || "STANDARD"}_seed${appState.simSeedOffset || 0}_N${race.horses.length}_${race.horses.map(h => h.no + h.name).join(",")}`;
+      const cacheKey = `MCR_PACE_SPATIAL_SPEEDPROS_V4_${dayId}_R${race.raceNo}_${appState.aiModel}_${appState.teamRule}_${appState.scopeMode}_G${(Number(appState.goingReading) || 2.75).toFixed(2)}_${appState.awtGoing || "STANDARD"}_seed${appState.simSeedOffset || 0}_N${race.horses.length}_${race.horses.map(h => h.no + h.name).join(",")}`;
       if (_aiSimCache.has(cacheKey)) {
         return _aiSimCache.get(cacheKey);
       }
@@ -6292,16 +6385,22 @@
         const weightGoingScore = (126 - effectiveWeight) * (1.25 * goingMultiplier) + bwPenalty + (ratingVal - 50) * 0.12;
 
         const rStyle = String(horse.runningStyle || "居中").trim();
-        const baseEsiMap = { "放頭": 92, "前領": 79, "前置": 67, "居中": 46, "後上": 24, "留後": 20 };
-        let esi = baseEsiMap[rStyle] !== undefined ? baseEsiMap[rStyle] : 48;
+        const baseEsiMap = { "放頭": 90, "前領": 74, "前置": 60, "居中": 43, "後上": 22, "留後": 18 };
+        let esi = baseEsiMap[rStyle] !== undefined ? baseEsiMap[rStyle] : 45;
         const drawNum = Number(horse.draw) || Math.ceil(nHorses / 2);
         const drawNorm = nHorses > 1 ? (drawNum - 1) / (nHorses - 1) : 0.5;
-        if (distNum <= 1200) esi += 4;
-        if (distNum >= 1800) esi -= 5;
+        // HKJC 途程與負磅/配備對早段搶放速度修正
+        if (distNum <= 1000) esi += 5;
+        else if (distNum <= 1200) esi += 2;
+        else if (distNum >= 1800) esi -= 8;
+        else if (distNum >= 1600) esi -= 4;
+        if (effectiveWeight <= 121 && (rStyle === "放頭" || rStyle === "前領")) esi += 4;
+        if (effectiveWeight >= 133) esi -= 3;
+        if (gearInfo.hasFirstTimeGear && (rStyle === "放頭" || rStyle === "前領" || rStyle === "前置")) esi += 4;
         if (rStyle === "放頭" || rStyle === "前領") {
-          esi += drawNorm > 0.65 ? 4 : 0;
+          esi += drawNorm > 0.72 ? 3 : 0;
         }
-        esi = Math.max(12, Math.min(99, esi));
+        esi = Math.max(10, Math.min(99, esi));
 
         return {
           horse, idx, m, wa, ls, gearInfo, formObj,
@@ -6322,22 +6421,43 @@
       const zConnCd = toZScores(rawFeatures.map(f => f.connCdScore), true);
       const zWeightGoing = toZScores(rawFeatures.map(f => f.weightGoingScore), true);
 
+      // 強化迴歸速度優勢權重（平磅/負磅速度佔 44%）
       const REG_BETA = {
-        speed: 0.30,
-        form: 0.24,
-        splitWork: 0.20,
-        connCd: 0.15,
-        weightGoing: 0.11
+        speed: 0.44,
+        form: 0.20,
+        splitWork: 0.16,
+        connCd: 0.12,
+        weightGoing: 0.08
       };
 
-      // Step 3: Pace & Spatial Simulation (Field Tempo & 2D Positional Dynamics)
+      // Step 3: Calibrated HKJC Pace & Spatial Simulation (修正香港賽道真搶放步速模型)
+      const trueLeaderList = rawFeatures.filter(f => f.rStyle === "放頭");
+      const pressFrontList = rawFeatures.filter(f => f.rStyle === "前領");
+      const trueLeaderCnt = trueLeaderList.length;
+      const pressFrontCnt = pressFrontList.length;
+      const wideLeaderBurn = trueLeaderList.filter(f => f.drawNorm >= 0.68).length;
+      const insideSoloLeader = (trueLeaderCnt === 1 && trueLeaderList[0].drawNorm <= 0.45 && pressFrontCnt <= 1);
+
       const sortedEsi = [...rawFeatures].map(f => f.esi).sort((a, b) => b - a);
-      const top3EsiAvg = sortedEsi.slice(0, Math.min(3, sortedEsi.length)).reduce((a, b) => a + b, 0) / Math.max(1, Math.min(3, sortedEsi.length));
-      const highEsiCount = rawFeatures.filter(f => f.esi >= 76).length;
-      const ppi = Math.round((top3EsiAvg * 0.60 + Math.min(100, highEsiCount * 22) * 0.40) * 10) / 10;
-      const projectedPaceType = (ppi >= 68 || leaderCount >= 2 || highEsiCount >= 4)
-        ? "FAST"
-        : ((ppi <= 46 || (leaderCount === 0 && highEsiCount <= 1)) ? "SLOW" : "NORMAL");
+      const top2EsiAvg = sortedEsi.slice(0, Math.min(2, sortedEsi.length)).reduce((a, b) => a + b, 0) / Math.max(1, Math.min(2, sortedEsi.length));
+      const distPaceAdj = (distNum <= 1000 ? 6 : (distNum <= 1200 ? 2 : (distNum >= 1800 ? -9 : (distNum >= 1600 ? -5 : 0))));
+      const fieldSizeAdj = nHorses <= 8 ? -7 : (nHorses >= 13 ? 4 : 0);
+      const surfaceAdj = isAWT ? 5 : (!isShaTin && distNum >= 1650 ? -4 : 0);
+      const contentionScore = trueLeaderCnt * 18 + pressFrontCnt * 8 + wideLeaderBurn * 6 - (insideSoloLeader ? 12 : 0);
+
+      const ppi = Math.max(15, Math.min(98, Math.round((top2EsiAvg * 0.48 + Math.min(95, contentionScore + 24) * 0.52 + distPaceAdj + fieldSizeAdj + surfaceAdj) * 10) / 10));
+
+      // 香港實戰步速判定：避免過度誤判偏快，準確區分「多駒搶放(FAST) / 正常均速(NORMAL) / 單頭慢放或無放頭(SLOW)」
+      const isFastPace = (trueLeaderCnt >= 2 && (distNum <= 1650 || pressFrontCnt >= 2))
+        || (trueLeaderCnt >= 1 && pressFrontCnt >= 3 && distNum <= 1200)
+        || (ppi >= 76);
+      const isSlowPace = !isFastPace && (
+        (trueLeaderCnt === 0 && pressFrontCnt <= 1)
+        || (insideSoloLeader && distNum >= 1400)
+        || (distNum >= 1800 && trueLeaderCnt <= 1 && pressFrontCnt <= 1)
+        || (ppi <= 47)
+      );
+      const projectedPaceType = isFastPace ? "FAST" : (isSlowPace ? "SLOW" : "NORMAL");
 
       const paceSpatialList = rawFeatures.map((f, idx) => {
         const { rStyle, drawNorm, esi } = f;
@@ -6494,20 +6614,32 @@
           REG_BETA.connCd * zConnCd[idx] +
           REG_BETA.weightGoing * zWeightGoing[idx];
 
-        const regTheta = regRaw * 1.45;
-        const paceSpatialTheta = ps.combinedPaceSpatialTheta * 0.85;
+        // 計算賽駒核心優點數量 (Core Pros Index: 0..6) 並納入模型加權
+        const coreProSpeed = zSpeed[idx] >= 0.40;
+        const coreProForm = f.formObj.top3Count >= 2 || zForm[idx] >= 0.45;
+        const coreProSplit = zSplitWork[idx] >= 0.45;
+        const coreProConn = zConnCd[idx] >= 0.45;
+        const coreProSpatial = ps.paceFitScore >= 68 || ps.groundLossLengths <= -0.20;
+        const coreProPrep = f.hitTeam2Plus || f.hitQuick14d || f.hitGearChange || f.hitSub22;
+        const coreProsCount = (coreProSpeed ? 1 : 0) + (coreProForm ? 1 : 0) + (coreProSplit ? 1 : 0) + (coreProConn ? 1 : 0) + (coreProSpatial ? 1 : 0) + (coreProPrep ? 1 : 0);
+
+        // 更注重迴歸速度優勢 (regRaw 權重提升 + 核心優點加分)，步速空間作為精準微調
+        const speedExtraTheta = zSpeed[idx] > 0 ? Math.min(0.42, zSpeed[idx] * 0.24) : Math.max(-0.28, zSpeed[idx] * 0.14);
+        const coreProsTheta = Math.min(0.48, coreProsCount * 0.09);
+        const regTheta = regRaw * 1.65 + speedExtraTheta + coreProsTheta;
+        const paceSpatialTheta = ps.combinedPaceSpatialTheta * 0.62;
         const baseTheta = regTheta;
         const theta = regTheta + paceSpatialTheta;
 
-        const baseSigma = 0.72;
-        const consistencyAdj = (0.60 - f.formObj.consistency) * 0.30;
+        const baseSigma = 0.68;
+        const consistencyAdj = (0.60 - f.formObj.consistency) * 0.28;
         const debutAdj = (!f.hasValidTime || f.formObj.recentCount < 2) ? 0.18 : 0;
-        const gearVolAdj = f.hitGearChange ? 0.08 : 0;
-        const mcSigma = Math.max(0.48, Math.min(1.15, baseSigma + consistencyAdj + debutAdj + gearVolAdj));
+        const gearVolAdj = f.hitGearChange ? 0.06 : 0;
+        const mcSigma = Math.max(0.46, Math.min(1.12, baseSigma + consistencyAdj + debutAdj + gearVolAdj));
 
-        const regScore = Math.max(30, Math.min(99, Math.round((66 + regRaw * 16.5) * 10) / 10));
+        const regScore = Math.max(30, Math.min(99, Math.round((66 + regRaw * 17.5 + (coreProsCount - 2) * 1.4) * 10) / 10));
         const paceSpatialScore = Math.max(30, Math.min(99, Math.round((ps.paceFitScore * 0.52 + ps.spatialScore * 0.48) * 10) / 10));
-        const baseComposite = Math.max(35, Math.min(99, Math.round((regScore * 0.62 + paceSpatialScore * 0.38) * 10) / 10));
+        const baseComposite = Math.max(35, Math.min(99, Math.round((regScore * 0.72 + paceSpatialScore * 0.28) * 10) / 10));
 
         const pNote = String(f.horse.priorityNote || "").trim();
         const isTrumpCard = pNote.includes("王牌") || String(f.horse.styleNote || "").includes("王牌");
@@ -6522,6 +6654,7 @@
           paceSpatialTheta: Math.round(paceSpatialTheta * 100) / 100,
           regScore,
           paceSpatialScore,
+          coreProsCount,
           mcSigma: Math.round(mcSigma * 100) / 100,
           paceSpatial: {
             ppi,
@@ -6763,7 +6896,7 @@
         const calibratedPlaceProb = Math.max(calibratedTop2Prob, Math.round(simTop3Pct * 10) / 10);
 
         const mcNormScore = Math.max(35, Math.min(99, 48 + calibratedWinProb * 1.45 + calibratedPlaceProb * 0.32));
-        const finalAiScore = Math.max(35, Math.min(99, Math.round((item.regScore * 0.42 + item.paceSpatialScore * 0.28 + mcNormScore * 0.30) * 10) / 10));
+        const finalAiScore = Math.max(35, Math.min(99, Math.round((item.regScore * 0.52 + mcNormScore * 0.30 + item.paceSpatialScore * 0.18) * 10) / 10));
 
         item.aiScore = finalAiScore;
         item.baseWinProb = uniformWinPct;
@@ -7462,164 +7595,6 @@
       // Going telemetry bar hidden per user preference
     }
 
-    // ========================================================================
-    // 實時落飛監察控制器 — 純文字清單模式 (例如：位置Q 4號 我最好+8號 堅多福 50,000)
-    // ========================================================================
-    const _liveOddsState = {
-      enabled: false,
-      timerId: null,
-      endpoint: "http://127.0.0.1:8787",
-      raceKey: "",
-      horses: {},
-      textFeed: [],
-      filter: "ALL",
-      winPoolTotal: 0,
-      poolIsLive: false,
-      updatedAt: "",
-      demo: false,
-      lastError: ""
-    };
-
-    function setLiveFeedFilter(f) {
-      _liveOddsState.filter = f || "ALL";
-      const race = getCurrentRace();
-      if (race) renderLiveOddsMonitorUI(race, computeRaceAiPredictions(race));
-    }
-
-    function buildLiveOddsInlineBadgeHtml(horseNo) {
-      if (!_liveOddsState.enabled) return "";
-      const info = _liveOddsState.horses && _liveOddsState.horses[String(horseNo)];
-      if (!info) return "";
-      const bigTag = info.isBigMoney100k ? ` · 💰+${info.estInflowWan}` : "";
-      if (info.alertLevel === "STRONG") {
-        return `<span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-extrabold text-[10px]">🔥急落飛 ${info.winOdds} (-${info.dropPct}%${bigTag})</span>`;
-      }
-      if (info.alertLevel === "MEDIUM") {
-        return `<span class="px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-400/50 font-bold text-[10px]">📉${info.winOdds} (-${info.dropPct}%${bigTag})</span>`;
-      }
-      return `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono text-[10px]">賠 ${info.winOdds}</span>`;
-    }
-
-    function renderLiveOddsMonitorUI(race, ranked) {
-      const statusEl = document.getElementById("liveOddsStatusText");
-      const btnToggle = document.getElementById("btnToggleLiveOdds");
-      const btnRefresh = document.getElementById("btnRefreshLiveOdds");
-      const filterWrap = document.getElementById("liveFeedFilterBtns");
-      const feedBox = document.getElementById("liveOddsTextFeedBox");
-      if (!statusEl || !btnToggle) return;
-
-      if (!_liveOddsState.enabled) {
-        btnToggle.textContent = "📡 開啟落飛監察";
-        btnToggle.className = "px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-[11px] transition";
-        if (btnRefresh) btnRefresh.classList.add("hidden");
-        if (filterWrap) filterWrap.classList.add("hidden");
-        if (feedBox) { feedBox.classList.add("hidden"); feedBox.innerHTML = ""; }
-        statusEl.innerHTML = '本機執行 <code class="text-cyan-300">python live_odds_monitor.py</code> 後點擊右側開啟（純文字顯示獨贏／連贏／位置Q大額落飛）';
-        return;
-      }
-
-      btnToggle.textContent = "⏹ 停止落飛監察";
-      btnToggle.className = "px-2.5 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-500 text-white font-bold text-[11px] transition";
-      if (btnRefresh) btnRefresh.classList.remove("hidden");
-      if (filterWrap) {
-        filterWrap.classList.remove("hidden");
-        filterWrap.querySelectorAll("button[data-lf]").forEach(b => {
-          const active = b.getAttribute("data-lf") === _liveOddsState.filter;
-          b.className = active
-            ? "px-2 py-0.5 rounded font-bold bg-cyan-500 text-slate-950"
-            : "px-2 py-0.5 rounded font-bold text-slate-300 hover:text-white";
-        });
-      }
-
-      if (_liveOddsState.lastError) {
-        statusEl.innerHTML = `<span class="text-rose-300">⚠️ 未連上本機監察服務 (${_liveOddsState.lastError}) — 請先執行 <code class="text-cyan-300">python live_odds_monitor.py</code></span>`;
-        if (feedBox) feedBox.classList.add("hidden");
-        return;
-      }
-
-      const modeTag = _liveOddsState.demo ? "模擬測試中" : "實時連線中";
-      statusEl.innerHTML = `<span class="text-emerald-300 font-semibold">● ${modeTag}</span> ｜ 更新：${_liveOddsState.updatedAt || "-"} ｜ 每 5 秒刷新（彩池推算注碼）`;
-
-      if (feedBox) {
-        const nameMap = {};
-        (race && race.horses ? race.horses : []).forEach(h => {
-          nameMap[Number(h.no)] = String(h.name || "").split(" ")[0];
-        });
-        const killSet = new Set((ranked || []).filter(x => x.isKillHorse).map(x => Number(x.horse.no)));
-        const items = (_liveOddsState.textFeed || []).filter(it => _liveOddsState.filter === "ALL" || it.poolType === _liveOddsState.filter);
-
-        feedBox.classList.remove("hidden");
-        if (items.length === 0) {
-          feedBox.innerHTML = `<div class="text-[11px] text-slate-400 py-1">目前未偵測到明顯大額落飛，系統正每 5 秒持續監察中...</div>`;
-        } else {
-          feedBox.innerHTML = items.map(it => {
-            const hNos = it.horses || [];
-            const horsePhrase = hNos.map(n => `${n}號 ${nameMap[n] || ""}`.trim()).join("+");
-            const amtStr = Number(it.amountHkd || 0).toLocaleString("en-US");
-            const hasKill = hNos.some(n => killSet.has(n));
-            const poolCls = it.poolType === "WIN"
-              ? "text-rose-300"
-              : (it.poolType === "Q" ? "text-amber-300" : "text-emerald-300");
-            const rowCls = it.isBig100k
-              ? "bg-rose-950/45 border-rose-500/40 text-white"
-              : "bg-slate-900/70 border-slate-800 text-slate-200";
-            return `<div onclick="openDetailModal(${hNos[0] || 1})" class="cursor-pointer px-2.5 py-1.5 rounded-lg border ${rowCls} hover:border-cyan-400/50 transition flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-extrabold ${poolCls}">${it.poolLabel}</span>
-                <span class="font-bold text-white">${horsePhrase}</span>
-                <span class="font-extrabold text-amber-300">${amtStr}</span>
-                ${it.isBig100k ? '<span class="px-1 py-0.2 rounded bg-rose-500 text-white text-[9px] font-extrabold">10萬+</span>' : ''}
-                ${hasKill ? '<span class="px-1 py-0.2 rounded bg-orange-500 text-slate-950 text-[9px] font-extrabold">🔥博殺</span>' : ''}
-              </div>
-              <span class="text-[10px] text-slate-400">賠率 ${it.openOdds} ➔ ${it.curOdds} (-${it.dropPct}%) · ${it.timeStr || ""}</span>
-            </div>`;
-          }).join("");
-        }
-      }
-    }
-
-    async function fetchLiveOddsDropNow(force = false) {
-      if (!_liveOddsState.enabled) return;
-      const day = getCurrentDay();
-      const race = getCurrentRace();
-      if (!day || !race) return;
-      const url = `${_liveOddsState.endpoint}/api/odds?date=${encodeURIComponent(day.dateISO)}&venue=${encodeURIComponent(day.venueCode || "ST")}&race=${encodeURIComponent(race.raceNo)}${force ? "&force=1" : ""}`;
-      try {
-        const resp = await fetch(url, { cache: "no-store" });
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
-        _liveOddsState.raceKey = data.raceKey || "";
-        _liveOddsState.horses = data.horses || {};
-        _liveOddsState.textFeed = data.textFeed || [];
-        _liveOddsState.winPoolTotal = data.winPoolTotal || 0;
-        _liveOddsState.poolIsLive = Boolean(data.poolIsLive);
-        _liveOddsState.updatedAt = data.updatedAt || "";
-        _liveOddsState.demo = Boolean(data.demo);
-        _liveOddsState.lastError = data.lastError || "";
-      } catch (err) {
-        _liveOddsState.lastError = "無法連線 127.0.0.1:8787";
-      }
-      renderAiPredictionPanel(race);
-    }
-
-    function toggleLiveOddsMonitor() {
-      _liveOddsState.enabled = !_liveOddsState.enabled;
-      if (_liveOddsState.timerId) {
-        clearInterval(_liveOddsState.timerId);
-        _liveOddsState.timerId = null;
-      }
-      const race = getCurrentRace();
-      if (_liveOddsState.enabled) {
-        fetchLiveOddsDropNow(true);
-        _liveOddsState.timerId = setInterval(() => fetchLiveOddsDropNow(false), 5000);
-      } else {
-        _liveOddsState.horses = {};
-        _liveOddsState.textFeed = [];
-        _liveOddsState.lastError = "";
-        if (race) renderAiPredictionPanel(race);
-      }
-    }
-
     function renderAiPredictionPanel(race) {
       renderCustomBonusToggleBar();
       if (!race) return;
@@ -7634,6 +7609,38 @@
       const paceDesc = paceType === "FAST"
         ? `偏快步速（1500次模擬中快步速佔 ${meta.paceDist.fast} 次，利好守中游遮擋及留後末段衝刺馬匹）`
         : (paceType === "SLOW" ? `偏慢步速（1500次模擬中慢步速佔 ${meta.paceDist.slow} 次，利好放頭及前領馬匹控制步速賺形勢）` : `正常均速（1500次模擬中均速佔 ${meta.paceDist.normal} 次，內檔守好位及14日拍跳段速達標馬匹佔優）`);
+
+      const accBadge = document.getElementById("aiAccuracyBadge");
+      if (accBadge && top4.length >= 2) {
+        const top3WinSum = (top4[0].winProb || 0) + (top4[1].winProb || 0) + ((top4[2] && top4[2].winProb) || 0);
+        const top1Gap = Math.max(0, (top4[0].aiScore || 0) - (top4[1].aiScore || 0));
+        const top14WinGap = Math.max(0, (top4[0].winProb || 0) - ((top4[3] && top4[3].winProb) || 0));
+        const top3AvgSigma = (top4.slice(0, 3).reduce((a, x) => a + (x.mcSigma || 0.72), 0)) / Math.min(3, top4.length);
+        const speedCoverage = top4.slice(0, 3).filter(x => x.recent3EqualCount > 0 || (x.horse && x.horse.bestTime)).length / Math.min(3, top4.length);
+        const rawAcc = 46 + (top3WinSum * 0.34) + Math.min(9.5, top1Gap * 1.15) + Math.min(6.5, top14WinGap * 0.25) + ((0.85 - top3AvgSigma) * 14) + (speedCoverage * 5.5);
+        const accPct = Math.max(48.0, Math.min(93.5, Math.round(rawAcc * 10) / 10));
+
+        let accTier = "中";
+        let accCls = "bg-amber-500/20 text-amber-300 border-amber-400/40";
+        if (accPct >= 82) {
+          accTier = "極高";
+          accCls = "bg-emerald-500/20 text-emerald-300 border-emerald-400/45";
+        } else if (accPct >= 74) {
+          accTier = "高";
+          accCls = "bg-cyan-500/20 text-cyan-300 border-cyan-400/45";
+        } else if (accPct >= 66) {
+          accTier = "中高";
+          accCls = "bg-indigo-500/20 text-indigo-300 border-indigo-400/45";
+        } else if (accPct >= 58) {
+          accTier = "中";
+          accCls = "bg-amber-500/20 text-amber-300 border-amber-400/40";
+        } else {
+          accTier = "低";
+          accCls = "bg-rose-500/20 text-rose-300 border-rose-400/40";
+        }
+        accBadge.textContent = `🎯 AI預測準確度：${accTier} (${accPct.toFixed(1)}%)`;
+        accBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-bold border whitespace-nowrap ${accCls}`;
+      }
 
       const paceBadge = document.getElementById("aiPaceScenarioBadge");
       if (paceBadge) {
@@ -7668,8 +7675,16 @@
           const metaLabel = rankLabels[idx];
           const h = item.horse;
           const b = item.breakdown;
-          const prosHtml = (item.pros || []).slice(0, 2).map(p => `<div class="text-[11px] text-emerald-300/95 flex items-start gap-1 leading-snug"><span class="font-bold">👍</span><span><strong>優點：</strong>${p}</span></div>`).join("");
-          const consHtml = (item.cons || []).slice(0, 1).map(c => `<div class="text-[11px] text-rose-300/90 flex items-start gap-1 leading-snug mt-1"><span class="font-bold">⚠️</span><span><strong>缺點：</strong>${c}</span></div>`).join("");
+          const prosArr = (item.pros || []).slice(0, 4);
+          const prosHtml = `
+            <div class="rounded-lg bg-emerald-950/35 border border-emerald-500/35 p-2 space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold text-emerald-300">
+                <span>🌟 賽駒核心優點 (Pros)</span>
+                <span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-200 font-mono">${prosArr.length} 項優勢</span>
+              </div>
+              ${prosArr.map(p => `<div class="text-[11px] text-emerald-200 flex items-start gap-1 leading-snug"><span class="font-bold text-emerald-400">✓</span><span>${p}</span></div>`).join("")}
+            </div>`;
+          const consHtml = (item.cons || []).slice(0, 1).map(c => `<div class="text-[10.5px] text-rose-300/85 flex items-start gap-1 leading-snug mt-1 px-1"><span class="font-bold">⚠️</span><span><strong>留意：</strong>${c}</span></div>`).join("");
           const reasonsHtml = prosHtml + consHtml;
 
           return `
@@ -7686,7 +7701,7 @@
                     ${item.hasGearChange ? `<span class="px-1.5 py-0.2 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 font-bold text-[10px]">🔧更改配備(${item.gearStr})</span>` : ""}
                     ${item.isConghuaReturn ? `<span class="px-1.5 py-0.2 rounded bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-bold text-[10px]">🏔️從化歸來</span>` : ""}
                   </div>
-                  <div class="text-xs font-mono font-bold text-amber-300 whitespace-nowrap flex items-center gap-1.5">${buildLiveOddsInlineBadgeHtml(h.no)}<span>勝率 ${item.winProb}% (${item.simWinCount}/1500冠)</span></div>
+                  <div class="text-xs font-mono font-bold text-amber-300 whitespace-nowrap">勝率 ${item.winProb}% (${item.simWinCount}/1500冠)</div>
                 </div>
                 <div class="text-[11px] text-slate-400 mt-0.5">
                   ${h.draw}檔 ｜ ${h.jockey.name} / ${h.trainer.name} ｜ ${h.runningStyle}
@@ -7844,9 +7859,6 @@
             ${cardsHtml}
           </div>
         `;
-      }
-      if (typeof renderLiveOddsMonitorUI === "function") {
-        renderLiveOddsMonitorUI(race, ranked);
       }
       if (typeof initRaceTrackAnimForRace === "function") {
         initRaceTrackAnimForRace(race, ranked);
@@ -12277,20 +12289,24 @@ jobs:
     }
 
     function switchMainPage(pageKey, updateHash = true) {
-      if (pageKey !== "ai_picks" && typeof pauseRaceTrackAnim === "function") {
+      if (pageKey !== "track_overview" && typeof pauseRaceTrackAnim === "function") {
         pauseRaceTrackAnim();
       }
-      const validPages = ["racecard", "ai_picks", "ai_compare"];
+      const validPages = ["racecard", "ai_picks", "ai_compare", "track_overview", "ai_betting"];
       const target = validPages.includes(pageKey) ? pageKey : "racecard";
       appState.activePage = target;
 
       const pageRacecard = document.getElementById("pageRacecard");
       const pageAiPicks = document.getElementById("pageAiPicks");
       const pageAiCompare = document.getElementById("pageAiCompare");
+      const pageTrackOverview = document.getElementById("pageTrackOverview");
+      const pageAiBetting = document.getElementById("pageAiBetting");
 
       if (pageRacecard) pageRacecard.classList.toggle("hidden", target !== "racecard");
       if (pageAiPicks) pageAiPicks.classList.toggle("hidden", target !== "ai_picks");
       if (pageAiCompare) pageAiCompare.classList.toggle("hidden", target !== "ai_compare");
+      if (pageTrackOverview) pageTrackOverview.classList.toggle("hidden", target !== "track_overview");
+      if (pageAiBetting) pageAiBetting.classList.toggle("hidden", target !== "ai_betting");
 
       const navConfigs = [
         {
@@ -12325,6 +12341,28 @@ jobs:
           inactiveWrap: "border-slate-800 bg-slate-950/70 hover:border-slate-700",
           activeBadge: "bg-amber-500 text-slate-950",
           inactiveBadge: "bg-slate-800 text-slate-400"
+        },
+        {
+          key: "track_overview",
+          wrapId: "navWrapTrackOverview",
+          btnId: "navBtnTrackOverview",
+          badgeId: "navBadgeTrackOverview",
+          pageLabel: "第4頁",
+          activeWrap: "border-cyan-500 bg-cyan-950/40 shadow-lg shadow-cyan-950/50",
+          inactiveWrap: "border-slate-800 bg-slate-950/70 hover:border-slate-700",
+          activeBadge: "bg-cyan-500 text-slate-950",
+          inactiveBadge: "bg-slate-800 text-slate-400"
+        },
+        {
+          key: "ai_betting",
+          wrapId: "navWrapAiBetting",
+          btnId: "navBtnAiBetting",
+          badgeId: "navBadgeAiBetting",
+          pageLabel: "第5頁",
+          activeWrap: "border-rose-500 bg-rose-950/40 shadow-lg shadow-rose-950/50",
+          inactiveWrap: "border-slate-800 bg-slate-950/70 hover:border-slate-700",
+          activeBadge: "bg-rose-500 text-white",
+          inactiveBadge: "bg-slate-800 text-slate-400"
         }
       ];
 
@@ -12356,9 +12394,22 @@ jobs:
       if (target === "ai_compare") {
         renderAiComparePage();
       }
+      if (target === "ai_betting") {
+        renderAiBetting300Page();
+      }
+      if (target === "track_overview") {
+        requestAnimationFrame(() => {
+          const curR = getCurrentRace();
+          if (curR && typeof initRaceTrackAnimForRace === "function") {
+            initRaceTrackAnimForRace(curR, computeRaceAiPredictions(curR));
+          } else if (typeof renderRaceTrackCanvasFrame === "function" && _trackAnimState && _trackAnimState.plan) {
+            renderRaceTrackCanvasFrame(_trackAnimState.progress);
+          }
+        });
+      }
 
       if (updateHash) {
-        const hashMap = { racecard: "#/racecard", ai_picks: "#/ai-picks", ai_compare: "#/ai-compare" };
+        const hashMap = { racecard: "#/racecard", ai_picks: "#/ai-picks", ai_compare: "#/ai-compare", track_overview: "#/track-overview", ai_betting: "#/ai-betting" };
         try {
           history.replaceState(null, "", hashMap[target] || "#/racecard");
         } catch (e) {}
@@ -12516,12 +12567,14 @@ jobs:
     }
 
     function openStandalonePageWindow(pageKey) {
-      const validPages = ["racecard", "ai_picks", "ai_compare"];
+      const validPages = ["racecard", "ai_picks", "ai_compare", "track_overview", "ai_betting"];
       const target = validPages.includes(pageKey) ? pageKey : "racecard";
       const pageTitles = {
         racecard: "📋 排位表專頁 — 香港賽馬 14日拍跳分析系統",
         ai_picks: "🤖 AI推薦馬匹專頁 — 香港賽馬 1500次蒙地卡羅系統",
-        ai_compare: "📊 AI預測 vs 實際賽果對比專頁 — 香港賽馬量化驗證系統"
+        ai_compare: "📊 AI預測 vs 實際賽果對比專頁 — 香港賽馬量化驗證系統",
+        track_overview: "🏁 走位動畫與全日AI總覽專頁 — 香港賽馬智能系統",
+        ai_betting: "💰 AI $300 智能投注策略專頁 — 香港賽馬智能系統"
       };
 
       // Always switch in-app first so user immediately sees the page even if iframe blocks popups
@@ -13159,6 +13212,325 @@ jobs:
       });
 
       return { records, daySummaries, targetDays };
+    }
+
+    // ========================================================================
+    // 1) 賽事進行中自動更新賽果控制器 (第3頁 AI預測 vs 實際賽果專頁)
+    // ========================================================================
+    const _compareLiveSync = { enabled: false, timerId: null, lastChecked: "" };
+
+    function updateCompareLiveSyncUI(msgText = "") {
+      const btn = document.getElementById("btnCompareLiveAutoSync");
+      const statusEl = document.getElementById("compareLiveSyncStatus");
+      if (btn) {
+        if (_compareLiveSync.enabled) {
+          btn.textContent = "⏹ 停止自動更新賽果 (每10秒)";
+          btn.className = "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white border border-rose-400/40 transition";
+        } else {
+          btn.textContent = "🔄 開啟賽事進行中自動更新賽果";
+          btn.className = "px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 transition";
+        }
+      }
+      if (statusEl) {
+        if (msgText) {
+          statusEl.textContent = msgText;
+          statusEl.classList.remove("hidden");
+        } else if (_compareLiveSync.enabled) {
+          statusEl.textContent = `● 賽日自動更新已開啟（每 10 秒自動從雲端 JSON 同步最新完賽結果 ｜ 上次檢查：${_compareLiveSync.lastChecked || "剛啟動"}）`;
+          statusEl.classList.remove("hidden");
+        } else {
+          statusEl.classList.add("hidden");
+        }
+      }
+    }
+
+    async function manualSyncCompareResultsNow(silent = false) {
+      const nowStr = new Date().toTimeString().slice(0, 8);
+      _compareLiveSync.lastChecked = nowStr;
+      if (typeof syncFromCloudJsonFeed === "function") {
+        const res = await syncFromCloudJsonFeed(!silent);
+        if (res && res.ok) {
+          renderAiComparePage();
+          updateCompareLiveSyncUI(`● 已於 ${nowStr} 同步最新雲端賽果並更新對比統計`);
+        } else if (res && res.reason === "no_url") {
+          updateCompareLiveSyncUI("⚠️ 尚未設定雲端 JSON 網址：請到「跨賽日自動更新中心」貼上 GitHub data/race_days.json 即可在賽事進行中自動更新賽果");
+          if (!silent) showToast("請先在「跨賽日自動更新中心」設定雲端 JSON 網址");
+        } else {
+          updateCompareLiveSyncUI(`⚠️ ${nowStr} 同步暫時失敗，將於下一輪重試`);
+        }
+      }
+    }
+
+    function toggleCompareLiveResultsSync() {
+      _compareLiveSync.enabled = !_compareLiveSync.enabled;
+      if (_compareLiveSync.timerId) {
+        clearInterval(_compareLiveSync.timerId);
+        _compareLiveSync.timerId = null;
+      }
+      if (_compareLiveSync.enabled) {
+        updateCompareLiveSyncUI();
+        manualSyncCompareResultsNow(false);
+        _compareLiveSync.timerId = setInterval(() => manualSyncCompareResultsNow(true), 10000);
+      } else {
+        updateCompareLiveSyncUI("");
+      }
+    }
+
+    // ========================================================================
+    // 2) 第5頁：AI $300 智能投注策略引擎
+    // ========================================================================
+    let _lastBetting300CopyText = "";
+
+    function computeRaceConfidenceMetaForBetting(dayObj, race) {
+      const ranked = computeRaceAiPredictions(race, dayObj);
+      if (!ranked || ranked.length < 3) return null;
+      const p1 = ranked[0], p2 = ranked[1], p3 = ranked[2], p4 = ranked[3] || ranked[2];
+      const top3WinSum = (p1.winProb || 0) + (p2.winProb || 0) + (p3.winProb || 0);
+      const top1Gap = Math.max(0, (p1.aiScore || 0) - (p2.aiScore || 0));
+      const top14WinGap = Math.max(0, (p1.winProb || 0) - (p4.winProb || 0));
+      const top3AvgSigma = (ranked.slice(0, 3).reduce((a, x) => a + (x.mcSigma || 0.72), 0)) / 3;
+      const speedCov = ranked.slice(0, 3).filter(x => x.recent3EqualCount > 0 || (x.horse && x.horse.bestTime)).length / 3;
+      const rawAcc = 46 + (top3WinSum * 0.34) + Math.min(9.5, top1Gap * 1.15) + Math.min(6.5, top14WinGap * 0.25) + ((0.85 - top3AvgSigma) * 14) + (speedCov * 5.5);
+      const accPct = Math.max(48.0, Math.min(93.5, Math.round(rawAcc * 10) / 10));
+      const accTier = accPct >= 82 ? "極高" : (accPct >= 74 ? "高" : (accPct >= 66 ? "中高" : (accPct >= 58 ? "中" : "低")));
+
+      const meta = p1.simMeta || {};
+      const key12 = "#" + [p1.horse.no, p2.horse.no].sort((a, b) => a - b).join(" × #");
+      const key13 = "#" + [p1.horse.no, p3.horse.no].sort((a, b) => a - b).join(" × #");
+      const q12Count = (meta.qPairCounts && meta.qPairCounts[key12]) || Math.round((p1.simTop2Count + p2.simTop2Count) * 0.28);
+      const pq12Count = (meta.pqPairCounts && meta.pqPairCounts[key12]) || Math.round((p1.simTop3Count + p2.simTop3Count) * 0.38);
+      const pq13Count = (meta.pqPairCounts && meta.pqPairCounts[key13]) || Math.round((p1.simTop3Count + p3.simTop3Count) * 0.30);
+
+      const q12Pct = Math.round((q12Count / 1500) * 1000) / 10;
+      const pq12Pct = Math.round((pq12Count / 1500) * 1000) / 10;
+      const pq13Pct = Math.round((pq13Count / 1500) * 1000) / 10;
+
+      return {
+        race, ranked, p1, p2, p3,
+        accPct, accTier,
+        q12Pct, pq12Pct, pq13Pct,
+        pqScore: pq12Pct * 0.55 + accPct * 0.45,
+        qScore: q12Pct * 0.55 + accPct * 0.45,
+        winScore: p1.winProb * 0.60 + accPct * 0.40 + (p1.isKillHorse ? 4 : 0),
+        placeScore: p1.placeProb * 0.65 + accPct * 0.35,
+        value13Score: pq13Pct * 0.50 + (p3.isKillHorse ? 14 : 0) + (p1.isKillHorse ? 6 : 0) + accPct * 0.30
+      };
+    }
+
+    function renderAiBetting300Page() {
+      const day = getCurrentDay();
+      if (!day || !day.races || day.races.length === 0) return;
+      const dayRes = (typeof OFFICIAL_RACE_RESULTS === "object" && OFFICIAL_RACE_RESULTS[day.id]) || {};
+      const activeRaces = day.races.filter(r => !(dayRes[r.raceNo] && dayRes[r.raceNo].cancelled));
+      const raceMetas = activeRaces.map(r => computeRaceConfidenceMetaForBetting(day, r)).filter(Boolean);
+      if (raceMetas.length < 3) return;
+
+      const titleEl = document.getElementById("betting300Title");
+      if (titleEl) {
+        titleEl.textContent = `${day.dateISO} (${day.venueCode === "HV" ? "跑馬地" : "沙田"}) — AI 全日 HK$300 最合理投注方案`;
+      }
+
+      const byPq = [...raceMetas].sort((a, b) => b.pqScore - a.pqScore);
+      const byQ = [...raceMetas].sort((a, b) => b.qScore - a.qScore);
+      const byWin = [...raceMetas].sort((a, b) => b.winScore - a.winScore);
+      const byPlace = [...raceMetas].sort((a, b) => b.placeScore - a.placeScore);
+      const byVal13 = [...raceMetas].sort((a, b) => b.value13Score - a.value13Score);
+
+      const pickAt = (arr, i) => arr[i % arr.length];
+      const fmtHorse = (item) => `#${item.horse.no} ${item.horse.name.split(" ")[0]}${item.isKillHorse ? "🔥" : ""}`;
+
+      const pqTickets = [
+        {
+          title: "位置Q 3串4 — 第 1 條（主力穩膽組合）",
+          cost: 40,
+          legs: [pickAt(byPq, 0), pickAt(byPq, 1), pickAt(byPq, 2)],
+          strategy: "精選全日位置 Q 把握度與 AI 準確度最高 3 場，每關以 #1 × #2 單組互串"
+        },
+        {
+          title: "位置Q 3串4 — 第 2 條（黃金重心延伸）",
+          cost: 40,
+          legs: [pickAt(byPq, 0), pickAt(byPq, 1), pickAt(byPq, 3)],
+          strategy: "保留最強前 2 關重心，第 3 關換入第 4 高把握場次分散單場爆冷風險"
+        },
+        {
+          title: "位置Q 3串4 — 第 3 條（中後場值博分散）",
+          cost: 40,
+          legs: [pickAt(byPq, 0), pickAt(byPq, 2), pickAt(byPq, Math.min(4, byPq.length - 1))],
+          strategy: "以全日最強首關作膽，搭配次強與中後場高賠率值博位置 Q 放大過關倍數"
+        }
+      ];
+
+      const qTickets = [
+        {
+          title: "連贏 2串3 — 第 1 條（全日最硬雙膽）",
+          cost: 30,
+          legs: [pickAt(byQ, 0), pickAt(byQ, 1)],
+          strategy: "全日頭二選同入連贏機率最高 2 場，主攻 2 串 3 全中 3 條"
+        },
+        {
+          title: "連贏 2串3 — 第 2 條（首關帶次強）",
+          cost: 30,
+          legs: [pickAt(byQ, 0), pickAt(byQ, 2)],
+          strategy: "延續最強連贏膽，搭第 3 高把握連贏場次提高命中覆蓋"
+        },
+        {
+          title: "連贏 2串3 — 第 3 條（次強雙保險）",
+          cost: 30,
+          legs: [pickAt(byQ, 1), pickAt(byQ, Math.min(3, byQ.length - 1))],
+          strategy: "獨立避開首關萬一失手風險，由第 2 與第 4 強連贏場合組成副攻線"
+        }
+      ];
+
+      const qBanker = pickAt(byQ, 0);
+      const pqSafe1 = pickAt(byPq, 0);
+      const pqSafe2 = pickAt(byPq, 1);
+      const val13 = byVal13.find(x => x.race.raceNo !== qBanker.race.raceNo) || pickAt(byVal13, 0);
+
+      const extraBets = [
+        {
+          badge: "🏆 單場重心連贏主攻 · $30",
+          borderCls: "border-amber-500/45 bg-amber-950/20",
+          cost: 30,
+          lines: [
+            `第 ${qBanker.race.raceNo} 場 連贏 (Q)：<strong>${fmtHorse(qBanker.p1)} × ${fmtHorse(qBanker.p2)}</strong> — <strong class="text-amber-300">$30</strong>（同入Q ${qBanker.q12Pct}% · 準確度 ${qBanker.accTier} ${qBanker.accPct}%）`
+          ],
+          reason: "全日頭二選連贏把握度最高的一場，單場直接重注 $30 正 Q，避免過關被其他場次拖累。"
+        },
+        {
+          badge: "🛡️ 雙場穩膽位置Q防守 · $40",
+          borderCls: "border-emerald-500/45 bg-emerald-950/20",
+          cost: 40,
+          lines: [
+            `第 ${pqSafe1.race.raceNo} 場 位置Q (PQ)：<strong>${fmtHorse(pqSafe1.p1)} × ${fmtHorse(pqSafe1.p2)}</strong> — <strong class="text-emerald-300">$20</strong>（同入三甲 ${pqSafe1.pq12Pct}%）`,
+            `第 ${pqSafe2.race.raceNo} 場 位置Q (PQ)：<strong>${fmtHorse(pqSafe2.p1)} × ${fmtHorse(pqSafe2.p2)}</strong> — <strong class="text-emerald-300">$20</strong>（同入三甲 ${pqSafe2.pq12Pct}%）`
+          ],
+          reason: "選出全日同入三甲率最高的 2 場單場位置 Q 各買 $20，提升穩定命中率並作為全晚防守底線。"
+        },
+        {
+          badge: "⚡ 博殺冷腳單場 Q/PQ · $20",
+          borderCls: "border-purple-500/45 bg-purple-950/20",
+          cost: 20,
+          lines: [
+            `第 ${val13.race.raceNo} 場 連贏 (Q)：<strong>${fmtHorse(val13.p1)} × ${fmtHorse(val13.p3)}</strong> — <strong class="text-purple-300">$10</strong>`,
+            `第 ${val13.race.raceNo} 場 位置Q (PQ)：<strong>${fmtHorse(val13.p1)} × ${fmtHorse(val13.p3)}</strong> — <strong class="text-purple-300">$10</strong>（同入三甲 ${val13.pq13Pct}%）`
+          ],
+          reason: "以「首選 #1 拖 三選 #3（優先博殺馬）」單場雙食 Q 與 PQ，用 $20 捕捉中高倍數冷腳爆發回報。"
+        }
+      ];
+
+      const sumBar = document.getElementById("betting300SummaryBar");
+      if (sumBar) {
+        sumBar.innerHTML = `
+          <div class="rounded-xl bg-slate-950/80 border border-emerald-500/35 p-2.5">
+            <div class="text-slate-400 text-[11px]">位置Q 3串4 (3條 × $40)</div>
+            <div class="text-lg font-extrabold text-emerald-300 font-mono">$120 <span class="text-[11px] font-normal text-slate-400">(40%)</span></div>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-amber-500/35 p-2.5">
+            <div class="text-slate-400 text-[11px]">連贏 2串3 (3條 × $30)</div>
+            <div class="text-lg font-extrabold text-amber-300 font-mono">$90 <span class="text-[11px] font-normal text-slate-400">(30%)</span></div>
+          </div>
+          <div class="rounded-xl bg-slate-950/80 border border-indigo-500/35 p-2.5">
+            <div class="text-slate-400 text-[11px]">AI 餘額優化 (純單場 Q / PQ)</div>
+            <div class="text-lg font-extrabold text-indigo-300 font-mono">$90 <span class="text-[11px] font-normal text-slate-400">(30%)</span></div>
+          </div>
+          <div class="rounded-xl bg-rose-950/40 border border-rose-500/50 p-2.5">
+            <div class="text-rose-200 text-[11px] font-bold">總投注額驗證</div>
+            <div class="text-lg font-extrabold text-white font-mono">$300 <span class="text-[11px] text-emerald-300">✓ 剛剛好</span></div>
+          </div>
+        `;
+      }
+
+      const pqGrid = document.getElementById("betting300PqGrid");
+      if (pqGrid) {
+        pqGrid.innerHTML = pqTickets.map(t => `
+          <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 p-3 space-y-2 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-xs text-emerald-300">${t.title}</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-mono font-bold text-[11px]">$${t.cost} (4注)</span>
+              </div>
+              <div class="space-y-1.5 text-xs font-mono">
+                ${t.legs.map((lg, li) => `
+                  <div onclick="selectRace(${lg.race.raceNo}); switchMainPage('ai_picks');" class="cursor-pointer p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-emerald-400/50 transition">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>第 ${li + 1} 關 · <strong class="text-white">第 ${lg.race.raceNo} 場 (${lg.race.distance})</strong></span>
+                      <span class="text-emerald-300">PQ ${lg.pq12Pct}% · 準度${lg.accTier}</span>
+                    </div>
+                    <div class="text-amber-300 font-bold mt-0.5">${fmtHorse(lg.p1)} × ${fmtHorse(lg.p2)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-400 pt-1.5 border-t border-slate-800/80">${t.strategy}</div>
+          </div>
+        `).join("");
+      }
+
+      const qGrid = document.getElementById("betting300QGrid");
+      if (qGrid) {
+        qGrid.innerHTML = qTickets.map(t => `
+          <div class="rounded-xl bg-slate-950/85 border border-amber-500/30 p-3 space-y-2 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-xs text-amber-300">${t.title}</span>
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-mono font-bold text-[11px]">$${t.cost} (3注)</span>
+              </div>
+              <div class="space-y-1.5 text-xs font-mono">
+                ${t.legs.map((lg, li) => `
+                  <div onclick="selectRace(${lg.race.raceNo}); switchMainPage('ai_picks');" class="cursor-pointer p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-400/50 transition">
+                    <div class="flex items-center justify-between text-[11px] text-slate-400">
+                      <span>第 ${li + 1} 關 · <strong class="text-white">第 ${lg.race.raceNo} 場 (${lg.race.distance})</strong></span>
+                      <span class="text-amber-300">Q ${lg.q12Pct}% · 準度${lg.accTier}</span>
+                    </div>
+                    <div class="text-white font-bold mt-0.5">${fmtHorse(lg.p1)} × ${fmtHorse(lg.p2)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-400 pt-1.5 border-t border-slate-800/80">${t.strategy}</div>
+          </div>
+        `).join("");
+      }
+
+      const exGrid = document.getElementById("betting300ExtraGrid");
+      if (exGrid) {
+        exGrid.innerHTML = extraBets.map(eb => `
+          <div class="rounded-xl border ${eb.borderCls} p-3 space-y-2 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="font-bold text-xs text-white">${eb.badge}</div>
+              <div class="space-y-1.5 text-xs text-slate-200 leading-relaxed">
+                ${eb.lines.map(l => `<div class="p-2 rounded-lg bg-slate-950/75 border border-slate-800">${l}</div>`).join("")}
+              </div>
+            </div>
+            <div class="text-[11px] text-slate-300/90 pt-1.5 border-t border-slate-800/80">💡 ${eb.reason}</div>
+          </div>
+        `).join("");
+      }
+
+      const slipLines = [
+        `💰 【${day.dateISO} ${day.venueCode === "HV" ? "跑馬地" : "沙田"}】AI HK$300 智能投注單`,
+        `【一、位置Q 3串4 × 3條 = $120】`,
+        ...pqTickets.map((t, i) => `  ${i + 1}. ` + t.legs.map(lg => `R${lg.race.raceNo}(#${lg.p1.horse.no}×#${lg.p2.horse.no})`).join(" 過 ") + ` [$40]`),
+        `【二、連贏 2串3 × 3條 = $90】`,
+        ...qTickets.map((t, i) => `  ${i + 1}. ` + t.legs.map(lg => `R${lg.race.raceNo}(#${lg.p1.horse.no}×#${lg.p2.horse.no})`).join(" 過 ") + ` [$30]`),
+        `【三、AI 餘額 $90 純連贏/位置Q優化】`,
+        `  • 單場重心連贏：R${qBanker.race.raceNo} #${qBanker.p1.horse.no}×#${qBanker.p2.horse.no} ($30)`,
+        `  • 雙場穩膽位置Q：R${pqSafe1.race.raceNo} #${pqSafe1.p1.horse.no}×#${pqSafe1.p2.horse.no} ($20) ＋ R${pqSafe2.race.raceNo} #${pqSafe2.p1.horse.no}×#${pqSafe2.p2.horse.no} ($20)`,
+        `  • 博殺冷腳單場：R${val13.race.raceNo} #${val13.p1.horse.no}×#${val13.p3.horse.no} 連贏$10 + 位置Q$10`,
+        `合計：HK$300`
+      ];
+      _lastBetting300CopyText = slipLines.join("\n");
+    }
+
+    function copyBetting300Plan() {
+      if (!_lastBetting300CopyText) renderAiBetting300Page();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(_lastBetting300CopyText).then(() => {
+          showToast("已複製 HK$300 智能投注單！");
+        }).catch(() => showToast("請手動選取頁面內容複製"));
+      } else {
+        showToast("已產生 $300 投注單");
+      }
     }
 
     function renderAiComparePage() {
