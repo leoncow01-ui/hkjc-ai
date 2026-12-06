@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T20:16:45+08:00",
+  "updatedAt": "2026-12-06T21:24:25+08:00",
   "raceDays": [
     {
       "id": "2026-12-06-ST",
@@ -9,7 +9,7 @@
       "venue": "沙田",
       "isVerifiedOfficial": true,
       "isLiveCrawled": true,
-      "syncedAt": "2026-12-06T20:16:28+08:00",
+      "syncedAt": "2026-12-06T21:24:01+08:00",
       "label": "2026-12-06 沙田賽事（GitHub Actions 自動同步 · 共11場）",
       "races": [
         {
@@ -22,7 +22,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (135)",
+              "name": "銀亮濠俠",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -48,19 +48,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "袁幸堯 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "徐雨石",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "徐雨石副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -69,7 +69,7 @@
             },
             {
               "no": 2,
-              "name": "2 (133)",
+              "name": "前衛火影",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -95,19 +95,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "黎應揚",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "丁冠豪",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "丁冠豪副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -116,7 +116,7 @@
             },
             {
               "no": 3,
-              "name": "3 (131)",
+              "name": "暴風一族",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -142,19 +142,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "田泰安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "桂福特",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -163,7 +163,7 @@
             },
             {
               "no": 4,
-              "name": "4 (131)",
+              "name": "安定神駒",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -189,19 +189,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "周俊樂 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "廖康銘",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "廖康銘副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -210,7 +210,7 @@
             },
             {
               "no": 5,
-              "name": "5 (131)",
+              "name": "大浪園田",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -236,19 +236,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "梁家俊",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "鄭俊偉",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "鄭俊偉副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -257,7 +257,7 @@
             },
             {
               "no": 6,
-              "name": "6 (128)",
+              "name": "勇者無敵",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -283,19 +283,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "紀仁安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "韋達",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "韋達副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -304,7 +304,7 @@
             },
             {
               "no": 7,
-              "name": "7 (127)",
+              "name": "爆熱",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -330,19 +330,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "告東尼",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "告東尼副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -351,7 +351,7 @@
             },
             {
               "no": 8,
-              "name": "8 (127)",
+              "name": "勝在當下",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -377,19 +377,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -398,7 +398,7 @@
             },
             {
               "no": 9,
-              "name": "9 (126)",
+              "name": "多彩多姿",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -424,19 +424,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "奧爾民",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "蘇偉賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "蘇偉賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -445,7 +445,7 @@
             },
             {
               "no": 10,
-              "name": "10 (126)",
+              "name": "猛將兄",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -471,19 +471,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "金誠剛",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "黎昭昇",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "黎昭昇副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -492,7 +492,7 @@
             },
             {
               "no": 11,
-              "name": "11 (125)",
+              "name": "幸運福星",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -518,19 +518,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "巴度",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "巫偉傑",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "巫偉傑副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -539,7 +539,7 @@
             },
             {
               "no": 12,
-              "name": "12 (117)",
+              "name": "不勞而獲",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -565,19 +565,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "楊明綸",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "葉楚航",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "葉楚航副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -586,7 +586,7 @@
             },
             {
               "no": 1,
-              "name": "1 (5)",
+              "name": "喆喆友福",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -612,13 +612,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "沈集成副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -627,7 +627,7 @@
             },
             {
               "no": 2,
-              "name": "2 (5)",
+              "name": "海鑽石",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -653,13 +653,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -715,7 +715,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -766,7 +766,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (135)",
+              "name": "顏色的顏",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -792,19 +792,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "霍宏聲",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "韋達",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "韋達副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -813,7 +813,7 @@
             },
             {
               "no": 2,
-              "name": "2 (135)",
+              "name": "保羅輝煌",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -839,19 +839,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "袁幸堯 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -860,7 +860,7 @@
             },
             {
               "no": 3,
-              "name": "3 (135)",
+              "name": "光輝歲月",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -886,19 +886,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "周俊樂 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "游達榮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "游達榮副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -907,7 +907,7 @@
             },
             {
               "no": 4,
-              "name": "4 (135)",
+              "name": "我最好",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -933,19 +933,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "何澤堯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -954,7 +954,7 @@
             },
             {
               "no": 5,
-              "name": "5 (133)",
+              "name": "翠湖烈風",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -980,19 +980,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "奧爾民",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "賀賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "賀賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1001,7 +1001,7 @@
             },
             {
               "no": 6,
-              "name": "6 (133)",
+              "name": "籐王駒",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -1027,19 +1027,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "潘明輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "文家良",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "文家良副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1048,7 +1048,7 @@
             },
             {
               "no": 7,
-              "name": "7 (128)",
+              "name": "神駒馬靈",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -1074,19 +1074,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "梁家俊",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "甘敏斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "甘敏斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1095,7 +1095,7 @@
             },
             {
               "no": 8,
-              "name": "8 (127)",
+              "name": "堅多福",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -1121,19 +1121,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1142,7 +1142,7 @@
             },
             {
               "no": 9,
-              "name": "9 (127)",
+              "name": "觀萬物",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -1168,19 +1168,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "艾道拿",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "巫偉傑",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "巫偉傑副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1189,7 +1189,7 @@
             },
             {
               "no": 10,
-              "name": "10 (121)",
+              "name": "巴閉佬",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -1215,19 +1215,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "呂健威",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "呂健威副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1236,7 +1236,7 @@
             },
             {
               "no": 11,
-              "name": "11 (119)",
+              "name": "東方魅影",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -1262,19 +1262,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "潘頓",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1283,7 +1283,7 @@
             },
             {
               "no": 12,
-              "name": "12 (118)",
+              "name": "知恩圖報",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -1309,19 +1309,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "金誠剛",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "鄭俊偉",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "鄭俊偉副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1330,7 +1330,7 @@
             },
             {
               "no": 13,
-              "name": "13 (118)",
+              "name": "怪獸叉燒",
               "weight": 13,
               "overweight": "",
               "draw": 13,
@@ -1356,19 +1356,19 @@
                 }
               ],
               "jockey": {
-                "name": "13",
+                "name": "蔡明紹",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "13",
+                "name": "丁冠豪",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "13副練",
+                "name": "丁冠豪副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1377,7 +1377,7 @@
             },
             {
               "no": 14,
-              "name": "14 (115)",
+              "name": "上市魅力",
               "weight": 14,
               "overweight": "",
               "draw": 14,
@@ -1403,19 +1403,19 @@
                 }
               ],
               "jockey": {
-                "name": "14",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "14",
+                "name": "蘇偉賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "14副練",
+                "name": "蘇偉賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1424,7 +1424,7 @@
             },
             {
               "no": 1,
-              "name": "1 (5)",
+              "name": "觀萬象",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -1450,13 +1450,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "葉楚航",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "葉楚航副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1465,7 +1465,7 @@
             },
             {
               "no": 2,
-              "name": "2 (6)",
+              "name": "海洋帝君",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -1491,13 +1491,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "徐雨石",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "徐雨石副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1553,7 +1553,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -1604,7 +1604,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (134)",
+              "name": "八玲瓏",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -1630,19 +1630,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "蔡約翰",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "蔡約翰副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1651,7 +1651,7 @@
             },
             {
               "no": 2,
-              "name": "2 (130)",
+              "name": "晨曦鳳凰",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -1677,19 +1677,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "何澤堯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1698,7 +1698,7 @@
             },
             {
               "no": 3,
-              "name": "3 (129)",
+              "name": "時尚風靡",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -1724,19 +1724,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "周俊樂 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1745,7 +1745,7 @@
             },
             {
               "no": 4,
-              "name": "4 (129)",
+              "name": "奮鬥車王",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -1771,19 +1771,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "黎應揚",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "黎昭昇",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "黎昭昇副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1792,7 +1792,7 @@
             },
             {
               "no": 5,
-              "name": "5 (129)",
+              "name": "熊啤啤",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -1818,19 +1818,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "奧爾民",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "蘇偉賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "蘇偉賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1839,7 +1839,7 @@
             },
             {
               "no": 6,
-              "name": "6 (129)",
+              "name": "王者無雙",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -1865,19 +1865,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "文家良",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "文家良副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1886,7 +1886,7 @@
             },
             {
               "no": 7,
-              "name": "7 (128)",
+              "name": "極歡欣",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -1912,19 +1912,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "霍宏聲",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "廖康銘",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "廖康銘副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1933,7 +1933,7 @@
             },
             {
               "no": 8,
-              "name": "8 (127)",
+              "name": "烈進駒",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -1959,19 +1959,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "紀仁安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "呂健威",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "呂健威副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -1980,7 +1980,7 @@
             },
             {
               "no": 9,
-              "name": "9 (124)",
+              "name": "乾坤圈",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -2006,19 +2006,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "巫顯東 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "鄭俊偉",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "鄭俊偉副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2027,7 +2027,7 @@
             },
             {
               "no": 10,
-              "name": "10 (123)",
+              "name": "傳承精神",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -2053,19 +2053,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "艾道拿",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "姚本輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "姚本輝副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2074,7 +2074,7 @@
             },
             {
               "no": 11,
-              "name": "11 (121)",
+              "name": "升升雙息",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -2100,19 +2100,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "潘明輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "沈集成副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2121,7 +2121,7 @@
             },
             {
               "no": 12,
-              "name": "12 (120)",
+              "name": "利不可擋",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -2147,19 +2147,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "希威森",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "韋達",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "韋達副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2168,7 +2168,7 @@
             },
             {
               "no": 1,
-              "name": "1 (4)",
+              "name": "布丁快跑",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -2194,13 +2194,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2209,7 +2209,7 @@
             },
             {
               "no": 2,
-              "name": "2 (4)",
+              "name": "戀愛最火",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -2235,13 +2235,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "葉楚航",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "葉楚航副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2297,7 +2297,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -2348,7 +2348,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (135)",
+              "name": "穿甲戰鷹",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -2374,19 +2374,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "梁家俊",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "廖康銘",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "廖康銘副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2395,7 +2395,7 @@
             },
             {
               "no": 2,
-              "name": "2 (133)",
+              "name": "伶俐驫駒",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -2421,19 +2421,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "田泰安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "桂福特",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2442,7 +2442,7 @@
             },
             {
               "no": 3,
-              "name": "3 (130)",
+              "name": "高度評價",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -2468,19 +2468,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "黎應揚",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "巫偉傑",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "巫偉傑副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2489,7 +2489,7 @@
             },
             {
               "no": 4,
-              "name": "4 (130)",
+              "name": "飛來閃耀",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -2515,19 +2515,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "潘頓",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "賀賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "賀賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2536,7 +2536,7 @@
             },
             {
               "no": 5,
-              "name": "5 (127)",
+              "name": "威武凱旋",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -2562,19 +2562,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "巴度",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "甘敏斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "甘敏斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2583,7 +2583,7 @@
             },
             {
               "no": 6,
-              "name": "6 (127)",
+              "name": "星系之錶",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -2609,19 +2609,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "文家良",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "文家良副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2630,7 +2630,7 @@
             },
             {
               "no": 7,
-              "name": "7 (126)",
+              "name": "贏得自然",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -2656,19 +2656,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "袁幸堯 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "葉楚航",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "葉楚航副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2677,7 +2677,7 @@
             },
             {
               "no": 8,
-              "name": "8 (126)",
+              "name": "浩然",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -2703,19 +2703,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "楊明綸",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "丁冠豪",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "丁冠豪副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2724,7 +2724,7 @@
             },
             {
               "no": 9,
-              "name": "9 (126)",
+              "name": "顯勝高昇",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -2750,19 +2750,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2771,7 +2771,7 @@
             },
             {
               "no": 10,
-              "name": "10 (122)",
+              "name": "加州勇勝",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -2797,19 +2797,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "告東尼",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "告東尼副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2818,7 +2818,7 @@
             },
             {
               "no": 11,
-              "name": "11 (120)",
+              "name": "嘉應光彩",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -2844,19 +2844,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "潘明輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2865,7 +2865,7 @@
             },
             {
               "no": 12,
-              "name": "12 (119)",
+              "name": "疾風財子",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -2891,19 +2891,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "黃智弘 (-3)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2912,7 +2912,7 @@
             },
             {
               "no": 1,
-              "name": "1 (6)",
+              "name": "東方寶寶",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -2938,13 +2938,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "姚本輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "姚本輝副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -2953,7 +2953,7 @@
             },
             {
               "no": 2,
-              "name": "2 (4)",
+              "name": "經典多寶",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -2979,13 +2979,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "蘇偉賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "蘇偉賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3041,7 +3041,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -3092,7 +3092,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (135)",
+              "name": "美麗大獎",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -3118,19 +3118,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "蔡約翰",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "蔡約翰副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3139,7 +3139,7 @@
             },
             {
               "no": 2,
-              "name": "2 (134)",
+              "name": "我做到",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -3165,19 +3165,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "袁幸堯 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3186,7 +3186,7 @@
             },
             {
               "no": 3,
-              "name": "3 (131)",
+              "name": "友贏威馳",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -3212,19 +3212,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "梁家俊",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "甘敏斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "甘敏斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3233,7 +3233,7 @@
             },
             {
               "no": 4,
-              "name": "4 (127)",
+              "name": "順天從人",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -3259,19 +3259,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "蔡明紹",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "黎昭昇",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "黎昭昇副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3280,7 +3280,7 @@
             },
             {
               "no": 5,
-              "name": "5 (127)",
+              "name": "旺旺當道",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -3306,19 +3306,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "潘頓",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "廖康銘",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "廖康銘副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3327,7 +3327,7 @@
             },
             {
               "no": 6,
-              "name": "6 (127)",
+              "name": "奪寶奇兵",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -3353,19 +3353,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "黃智弘 (-3)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3374,7 +3374,7 @@
             },
             {
               "no": 7,
-              "name": "7 (126)",
+              "name": "新力好",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -3400,19 +3400,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "田泰安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "蘇偉賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "蘇偉賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3421,7 +3421,7 @@
             },
             {
               "no": 8,
-              "name": "8 (123)",
+              "name": "文明福星",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -3447,19 +3447,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "班德禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "丁冠豪",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "丁冠豪副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3468,7 +3468,7 @@
             },
             {
               "no": 9,
-              "name": "9 (121)",
+              "name": "好運年",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -3494,19 +3494,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "周俊樂 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "葉楚航",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "葉楚航副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3515,7 +3515,7 @@
             },
             {
               "no": 10,
-              "name": "10 (121)",
+              "name": "你知我寶",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -3541,19 +3541,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "姚本輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "姚本輝副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3562,7 +3562,7 @@
             },
             {
               "no": 11,
-              "name": "11 (120)",
+              "name": "綠茵明珠",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -3588,19 +3588,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "何澤堯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "呂健威",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "呂健威副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3609,7 +3609,7 @@
             },
             {
               "no": 12,
-              "name": "12 (120)",
+              "name": "士登",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -3635,19 +3635,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "巴度",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "巫偉傑",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "巫偉傑副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3656,7 +3656,7 @@
             },
             {
               "no": 13,
-              "name": "13 (120)",
+              "name": "辣得爽利",
               "weight": 13,
               "overweight": "",
               "draw": 13,
@@ -3682,19 +3682,19 @@
                 }
               ],
               "jockey": {
-                "name": "13",
+                "name": "希威森",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "13",
+                "name": "游達榮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "13副練",
+                "name": "游達榮副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3703,7 +3703,7 @@
             },
             {
               "no": 14,
-              "name": "14 (116)",
+              "name": "唯美主義",
               "weight": 14,
               "overweight": "",
               "draw": 14,
@@ -3729,19 +3729,19 @@
                 }
               ],
               "jockey": {
-                "name": "14",
+                "name": "黃寶妮 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "14",
+                "name": "賀賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "14副練",
+                "name": "賀賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3750,7 +3750,7 @@
             },
             {
               "no": 1,
-              "name": "1 (4)",
+              "name": "好運多彩",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -3776,13 +3776,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3791,7 +3791,7 @@
             },
             {
               "no": 2,
-              "name": "2 (4)",
+              "name": "錶之梵星",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -3817,13 +3817,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "文家良",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "文家良副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3879,7 +3879,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -3930,7 +3930,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (135)",
+              "name": "展高昇",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -3956,19 +3956,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "潘頓",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -3977,7 +3977,7 @@
             },
             {
               "no": 2,
-              "name": "2 (134)",
+              "name": "威利金箭",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -4003,19 +4003,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4024,7 +4024,7 @@
             },
             {
               "no": 3,
-              "name": "3 (134)",
+              "name": "俏眼光",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -4050,19 +4050,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "蔡約翰",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "蔡約翰副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4071,7 +4071,7 @@
             },
             {
               "no": 4,
-              "name": "4 (130)",
+              "name": "好評如潮",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -4097,19 +4097,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "梁家俊",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "鄭俊偉",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "鄭俊偉副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4118,7 +4118,7 @@
             },
             {
               "no": 5,
-              "name": "5 (126)",
+              "name": "手機錶勁",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -4144,19 +4144,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "黎應揚",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "蘇偉賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "蘇偉賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4165,7 +4165,7 @@
             },
             {
               "no": 6,
-              "name": "6 (126)",
+              "name": "火尖槍",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -4191,19 +4191,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "奧爾民",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "賀賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "賀賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4212,7 +4212,7 @@
             },
             {
               "no": 7,
-              "name": "7 (125)",
+              "name": "會長之寶",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -4238,19 +4238,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "紀仁安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "韋達",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "韋達副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4259,7 +4259,7 @@
             },
             {
               "no": 8,
-              "name": "8 (122)",
+              "name": "睿明途嘉",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -4285,19 +4285,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "霍宏聲",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "巫偉傑",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "巫偉傑副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4306,7 +4306,7 @@
             },
             {
               "no": 9,
-              "name": "9 (119)",
+              "name": "官金騏",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -4332,19 +4332,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "田泰安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "廖康銘",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "廖康銘副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4353,7 +4353,7 @@
             },
             {
               "no": 10,
-              "name": "10 (119)",
+              "name": "青驄踏浪",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -4379,19 +4379,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "巴度",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "甘敏斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "甘敏斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4400,7 +4400,7 @@
             },
             {
               "no": 11,
-              "name": "11 (118)",
+              "name": "綫路遠征",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -4426,19 +4426,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "潘明輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4447,7 +4447,7 @@
             },
             {
               "no": 12,
-              "name": "12 (118)",
+              "name": "威力心得",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -4473,19 +4473,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "班德禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "桂福特",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4494,7 +4494,7 @@
             },
             {
               "no": 13,
-              "name": "13 (118)",
+              "name": "赤海",
               "weight": 13,
               "overweight": "",
               "draw": 13,
@@ -4520,19 +4520,19 @@
                 }
               ],
               "jockey": {
-                "name": "13",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "13",
+                "name": "黎昭昇",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "13副練",
+                "name": "黎昭昇副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4541,7 +4541,7 @@
             },
             {
               "no": 14,
-              "name": "14 (115)",
+              "name": "正極",
               "weight": 14,
               "overweight": "",
               "draw": 14,
@@ -4567,19 +4567,19 @@
                 }
               ],
               "jockey": {
-                "name": "14",
+                "name": "巫顯東 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "14",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "14副練",
+                "name": "沈集成副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4588,7 +4588,7 @@
             },
             {
               "no": 1,
-              "name": "1 (4)",
+              "name": "神衝萬里",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -4614,13 +4614,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "告東尼",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "告東尼副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4629,7 +4629,7 @@
             },
             {
               "no": 2,
-              "name": "2 (4)",
+              "name": "運來至寶",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -4655,13 +4655,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "蘇偉賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "蘇偉賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4717,7 +4717,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -4768,7 +4768,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (135)",
+              "name": "綠色鐵蹄",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -4794,19 +4794,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "奧爾民",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "賀賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "賀賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4815,7 +4815,7 @@
             },
             {
               "no": 2,
-              "name": "2 (134)",
+              "name": "量子力奇",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -4841,19 +4841,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "潘頓",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "廖康銘",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "廖康銘副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4862,7 +4862,7 @@
             },
             {
               "no": 3,
-              "name": "3 (133)",
+              "name": "本領非凡",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -4888,19 +4888,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "周俊樂 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4909,7 +4909,7 @@
             },
             {
               "no": 4,
-              "name": "4 (133)",
+              "name": "精明選擇",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -4935,19 +4935,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "袁幸堯 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -4956,7 +4956,7 @@
             },
             {
               "no": 5,
-              "name": "5 (133)",
+              "name": "狀元聲價",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -4982,19 +4982,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "金誠剛",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "甘敏斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "甘敏斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5003,7 +5003,7 @@
             },
             {
               "no": 6,
-              "name": "6 (129)",
+              "name": "不同世界",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -5029,19 +5029,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "何澤堯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "葉楚航",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "葉楚航副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5050,7 +5050,7 @@
             },
             {
               "no": 7,
-              "name": "7 (125)",
+              "name": "超加加",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -5076,19 +5076,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "姚本輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "姚本輝副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5097,7 +5097,7 @@
             },
             {
               "no": 8,
-              "name": "8 (125)",
+              "name": "宇宙威龍",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -5123,19 +5123,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "巫顯東 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "徐雨石",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "徐雨石副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5144,7 +5144,7 @@
             },
             {
               "no": 9,
-              "name": "9 (124)",
+              "name": "喜駿昇星",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -5170,19 +5170,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "希威森",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "桂福特",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5191,7 +5191,7 @@
             },
             {
               "no": 10,
-              "name": "10 (122)",
+              "name": "風繼續吹",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -5217,19 +5217,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "楊明綸",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "鄭俊偉",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "鄭俊偉副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5238,7 +5238,7 @@
             },
             {
               "no": 11,
-              "name": "11 (122)",
+              "name": "睿智多寶",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -5264,19 +5264,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "黎昭昇",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "黎昭昇副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5285,7 +5285,7 @@
             },
             {
               "no": 12,
-              "name": "12 (121)",
+              "name": "加州星馳",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -5311,19 +5311,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "艾道拿",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "告東尼",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "告東尼副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5332,7 +5332,7 @@
             },
             {
               "no": 13,
-              "name": "13 (120)",
+              "name": "孤風潛影",
               "weight": 13,
               "overweight": "",
               "draw": 13,
@@ -5358,19 +5358,19 @@
                 }
               ],
               "jockey": {
-                "name": "13",
+                "name": "潘明輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "13",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "13副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5379,7 +5379,7 @@
             },
             {
               "no": 14,
-              "name": "14 (117)",
+              "name": "家傳之寶",
               "weight": 14,
               "overweight": "",
               "draw": 14,
@@ -5405,19 +5405,19 @@
                 }
               ],
               "jockey": {
-                "name": "14",
+                "name": "奧璇璧",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "14",
+                "name": "韋達",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "14副練",
+                "name": "韋達副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5426,7 +5426,7 @@
             },
             {
               "no": 1,
-              "name": "1 (4)",
+              "name": "光年程祥",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -5452,13 +5452,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "游達榮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "游達榮副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5467,7 +5467,7 @@
             },
             {
               "no": 2,
-              "name": "2 (4)",
+              "name": "星願無限",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -5493,13 +5493,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "沈集成副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5555,7 +5555,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -5606,7 +5606,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (135)",
+              "name": "八仟好運",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -5632,19 +5632,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "蔡約翰",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "蔡約翰副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5653,7 +5653,7 @@
             },
             {
               "no": 2,
-              "name": "2 (132)",
+              "name": "鵲橋飛昇",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -5679,19 +5679,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "奧爾民",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "賀賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "賀賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5700,7 +5700,7 @@
             },
             {
               "no": 3,
-              "name": "3 (130)",
+              "name": "手機錶能",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -5726,19 +5726,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "文家良",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "文家良副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5747,7 +5747,7 @@
             },
             {
               "no": 4,
-              "name": "4 (127)",
+              "name": "貴族精英",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -5773,19 +5773,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "巴度",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5794,7 +5794,7 @@
             },
             {
               "no": 5,
-              "name": "5 (127)",
+              "name": "洪才",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -5820,19 +5820,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "班德禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "蘇偉賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "蘇偉賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5841,7 +5841,7 @@
             },
             {
               "no": 6,
-              "name": "6 (126)",
+              "name": "機不可失",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -5867,19 +5867,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "何澤堯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "呂健威",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "呂健威副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5888,7 +5888,7 @@
             },
             {
               "no": 7,
-              "name": "7 (125)",
+              "name": "皇龍天將",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -5914,19 +5914,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "紀仁安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "姚本輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "姚本輝副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5935,7 +5935,7 @@
             },
             {
               "no": 8,
-              "name": "8 (125)",
+              "name": "閃光燈",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -5961,19 +5961,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "梁家俊",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "甘敏斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "甘敏斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -5982,7 +5982,7 @@
             },
             {
               "no": 9,
-              "name": "9 (123)",
+              "name": "自力更生",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -6008,19 +6008,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "希威森",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "鄭俊偉",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "鄭俊偉副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6029,7 +6029,7 @@
             },
             {
               "no": 10,
-              "name": "10 (123)",
+              "name": "潮流勇駒",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -6055,19 +6055,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "艾道拿",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "黎昭昇",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "黎昭昇副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6076,7 +6076,7 @@
             },
             {
               "no": 11,
-              "name": "11 (122)",
+              "name": "心中之星",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -6102,19 +6102,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "袁幸堯 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6123,7 +6123,7 @@
             },
             {
               "no": 12,
-              "name": "12 (120)",
+              "name": "將傲",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -6149,19 +6149,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "韋達",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "韋達副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6170,7 +6170,7 @@
             },
             {
               "no": 13,
-              "name": "13 (117)",
+              "name": "幸福約定",
               "weight": 13,
               "overweight": "",
               "draw": 13,
@@ -6196,19 +6196,19 @@
                 }
               ],
               "jockey": {
-                "name": "13",
+                "name": "田泰安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "13",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "13副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6217,7 +6217,7 @@
             },
             {
               "no": 14,
-              "name": "14 (116)",
+              "name": "高明豐勝",
               "weight": 14,
               "overweight": "",
               "draw": 14,
@@ -6243,19 +6243,19 @@
                 }
               ],
               "jockey": {
-                "name": "14",
+                "name": "奧璇璧",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "14",
+                "name": "葉楚航",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "14副練",
+                "name": "葉楚航副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6264,7 +6264,7 @@
             },
             {
               "no": 1,
-              "name": "1 (5)",
+              "name": "和光同塵",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -6290,13 +6290,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "桂福特",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6305,7 +6305,7 @@
             },
             {
               "no": 2,
-              "name": "2 (5)",
+              "name": "天然數字",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -6331,13 +6331,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "徐雨石",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "徐雨石副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6393,7 +6393,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -6444,7 +6444,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (135)",
+              "name": "維港智能",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -6470,19 +6470,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "袁幸堯 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6491,7 +6491,7 @@
             },
             {
               "no": 2,
-              "name": "2 (132)",
+              "name": "興馳千里",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -6517,19 +6517,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "田泰安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "呂健威",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "呂健威副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6538,7 +6538,7 @@
             },
             {
               "no": 3,
-              "name": "3 (130)",
+              "name": "精英雄心",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -6564,19 +6564,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "奧璇璧",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "廖康銘",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "廖康銘副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6585,7 +6585,7 @@
             },
             {
               "no": 4,
-              "name": "4 (127)",
+              "name": "綠族無限",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -6611,19 +6611,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "奧爾民",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "桂福特",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6632,7 +6632,7 @@
             },
             {
               "no": 5,
-              "name": "5 (124)",
+              "name": "致力之城",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -6658,19 +6658,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "艾道拿",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6679,7 +6679,7 @@
             },
             {
               "no": 6,
-              "name": "6 (123)",
+              "name": "友愛心得",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -6705,19 +6705,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6726,7 +6726,7 @@
             },
             {
               "no": 7,
-              "name": "7 (122)",
+              "name": "樂勝天下",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -6752,19 +6752,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "姚本輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "姚本輝副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6773,7 +6773,7 @@
             },
             {
               "no": 8,
-              "name": "8 (121)",
+              "name": "八駿巨昇",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -6799,19 +6799,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "蔡明紹",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "告東尼",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "告東尼副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6820,7 +6820,7 @@
             },
             {
               "no": 9,
-              "name": "9 (121)",
+              "name": "競駿輝煌",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -6846,19 +6846,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "蔡約翰",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "蔡約翰副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6867,7 +6867,7 @@
             },
             {
               "no": 10,
-              "name": "10 (120)",
+              "name": "華麗再勝",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -6893,19 +6893,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "黃寶妮 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "沈集成副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -6914,7 +6914,7 @@
             },
             {
               "no": 11,
-              "name": "11 (119)",
+              "name": "觀眾之力",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -6940,19 +6940,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "巴度",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7008,7 +7008,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -7059,7 +7059,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (131)",
+              "name": "滿心星",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -7085,19 +7085,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7106,7 +7106,7 @@
             },
             {
               "no": 2,
-              "name": "2 (129)",
+              "name": "專業大師",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -7132,19 +7132,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "艾道拿",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7153,7 +7153,7 @@
             },
             {
               "no": 3,
-              "name": "3 (125)",
+              "name": "安泰",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -7179,19 +7179,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "黎應揚",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "蔡約翰",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "蔡約翰副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7200,7 +7200,7 @@
             },
             {
               "no": 4,
-              "name": "4 (125)",
+              "name": "三軍勇將",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -7226,19 +7226,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "黃智弘 (-3)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7247,7 +7247,7 @@
             },
             {
               "no": 5,
-              "name": "5 (124)",
+              "name": "勁勇皇駒",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -7273,19 +7273,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "呂健威",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "呂健威副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7294,7 +7294,7 @@
             },
             {
               "no": 6,
-              "name": "6 (123)",
+              "name": "開心福駒",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -7320,19 +7320,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "潘頓",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "桂福特",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7341,7 +7341,7 @@
             },
             {
               "no": 7,
-              "name": "7 (122)",
+              "name": "開心宇宙",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -7367,19 +7367,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "梁家俊",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "丁冠豪",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "丁冠豪副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7388,7 +7388,7 @@
             },
             {
               "no": 8,
-              "name": "8 (122)",
+              "name": "正義波",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -7414,19 +7414,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "田泰安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "游達榮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "游達榮副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7435,7 +7435,7 @@
             },
             {
               "no": 9,
-              "name": "9 (122)",
+              "name": "自動自覺",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -7461,19 +7461,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7482,7 +7482,7 @@
             },
             {
               "no": 10,
-              "name": "10 (121)",
+              "name": "晉登",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -7508,19 +7508,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "周俊樂 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "沈集成副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7529,7 +7529,7 @@
             },
             {
               "no": 11,
-              "name": "11 (120)",
+              "name": "暴風之子",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -7555,19 +7555,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "黃寶妮 (-7)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "徐雨石",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "徐雨石副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7576,7 +7576,7 @@
             },
             {
               "no": 12,
-              "name": "12 (120)",
+              "name": "哪吒",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -7602,19 +7602,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "潘明輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "賀賢",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "賀賢副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7623,7 +7623,7 @@
             },
             {
               "no": 13,
-              "name": "13 (120)",
+              "name": "一馬當先",
               "weight": 13,
               "overweight": "",
               "draw": 13,
@@ -7649,19 +7649,19 @@
                 }
               ],
               "jockey": {
-                "name": "13",
+                "name": "巫顯東 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "13",
+                "name": "大衛希斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "13副練",
+                "name": "大衛希斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7670,7 +7670,7 @@
             },
             {
               "no": 14,
-              "name": "14 (120)",
+              "name": "奮鬥心",
               "weight": 14,
               "overweight": "",
               "draw": 14,
@@ -7696,19 +7696,19 @@
                 }
               ],
               "jockey": {
-                "name": "14",
+                "name": "奧璇璧",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "14",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "14副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7764,7 +7764,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -7815,7 +7815,7 @@
           "horses": [
             {
               "no": 1,
-              "name": "1 (133)",
+              "name": "數一數二",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -7841,19 +7841,19 @@
                 }
               ],
               "jockey": {
-                "name": "1",
+                "name": "楊明綸",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "徐雨石",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "徐雨石副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7862,7 +7862,7 @@
             },
             {
               "no": 2,
-              "name": "2 (130)",
+              "name": "領創優勢",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -7888,19 +7888,19 @@
                 }
               ],
               "jockey": {
-                "name": "2",
+                "name": "何澤堯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "伍鵬志",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "伍鵬志副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7909,7 +7909,7 @@
             },
             {
               "no": 3,
-              "name": "3 (128)",
+              "name": "星月飛雲",
               "weight": 3,
               "overweight": "",
               "draw": 3,
@@ -7935,19 +7935,19 @@
                 }
               ],
               "jockey": {
-                "name": "3",
+                "name": "杜苑欣",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "3",
+                "name": "韋達",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "3副練",
+                "name": "韋達副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -7956,7 +7956,7 @@
             },
             {
               "no": 4,
-              "name": "4 (128)",
+              "name": "包裝明將",
               "weight": 4,
               "overweight": "",
               "draw": 4,
@@ -7982,19 +7982,19 @@
                 }
               ],
               "jockey": {
-                "name": "4",
+                "name": "黎應揚",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "4",
+                "name": "姚本輝",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "4副練",
+                "name": "姚本輝副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8003,7 +8003,7 @@
             },
             {
               "no": 5,
-              "name": "5 (127)",
+              "name": "同心同樂",
               "weight": 5,
               "overweight": "",
               "draw": 5,
@@ -8029,19 +8029,19 @@
                 }
               ],
               "jockey": {
-                "name": "5",
+                "name": "麥文堅",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "5",
+                "name": "游達榮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "5副練",
+                "name": "游達榮副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8050,7 +8050,7 @@
             },
             {
               "no": 6,
-              "name": "6 (127)",
+              "name": "日光明照",
               "weight": 6,
               "overweight": "",
               "draw": 6,
@@ -8076,19 +8076,19 @@
                 }
               ],
               "jockey": {
-                "name": "6",
+                "name": "周俊樂 (-2)",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "6",
+                "name": "甘敏斯",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "6副練",
+                "name": "甘敏斯副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8097,7 +8097,7 @@
             },
             {
               "no": 7,
-              "name": "7 (126)",
+              "name": "大眾福星",
               "weight": 7,
               "overweight": "",
               "draw": 7,
@@ -8123,19 +8123,19 @@
                 }
               ],
               "jockey": {
-                "name": "7",
+                "name": "艾道拿",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "7",
+                "name": "羅富全",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "7副練",
+                "name": "羅富全副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8144,7 +8144,7 @@
             },
             {
               "no": 8,
-              "name": "8 (125)",
+              "name": "潮州精神",
               "weight": 8,
               "overweight": "",
               "draw": 8,
@@ -8170,19 +8170,19 @@
                 }
               ],
               "jockey": {
-                "name": "8",
+                "name": "巴度",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "8",
+                "name": "文家良",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "8副練",
+                "name": "文家良副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8191,7 +8191,7 @@
             },
             {
               "no": 9,
-              "name": "9 (123)",
+              "name": "傑出雷霆",
               "weight": 9,
               "overweight": "",
               "draw": 9,
@@ -8217,19 +8217,19 @@
                 }
               ],
               "jockey": {
-                "name": "9",
+                "name": "田泰安",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "9",
+                "name": "呂健威",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "9副練",
+                "name": "呂健威副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8238,7 +8238,7 @@
             },
             {
               "no": 10,
-              "name": "10 (121)",
+              "name": "美麗力量",
               "weight": 10,
               "overweight": "",
               "draw": 10,
@@ -8264,19 +8264,19 @@
                 }
               ],
               "jockey": {
-                "name": "10",
+                "name": "潘頓",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "10",
+                "name": "告東尼",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "10副練",
+                "name": "告東尼副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8285,7 +8285,7 @@
             },
             {
               "no": 11,
-              "name": "11 (120)",
+              "name": "健康波",
               "weight": 11,
               "overweight": "",
               "draw": 11,
@@ -8311,19 +8311,19 @@
                 }
               ],
               "jockey": {
-                "name": "11",
+                "name": "蔡明紹",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "11",
+                "name": "巫偉傑",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "11副練",
+                "name": "巫偉傑副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8332,7 +8332,7 @@
             },
             {
               "no": 12,
-              "name": "12 (120)",
+              "name": "絲王之王",
               "weight": 12,
               "overweight": "",
               "draw": 12,
@@ -8358,19 +8358,19 @@
                 }
               ],
               "jockey": {
-                "name": "12",
+                "name": "艾兆禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "12",
+                "name": "蔡約翰",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "12副練",
+                "name": "蔡約翰副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8379,7 +8379,7 @@
             },
             {
               "no": 13,
-              "name": "13 (118)",
+              "name": "手到快來",
               "weight": 13,
               "overweight": "",
               "draw": 13,
@@ -8405,19 +8405,19 @@
                 }
               ],
               "jockey": {
-                "name": "13",
+                "name": "希威森",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "13",
+                "name": "桂福特",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "13副練",
+                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8426,7 +8426,7 @@
             },
             {
               "no": 14,
-              "name": "14 (117)",
+              "name": "川河煌駒",
               "weight": 14,
               "overweight": "",
               "draw": 14,
@@ -8452,19 +8452,19 @@
                 }
               ],
               "jockey": {
-                "name": "14",
+                "name": "班德禮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "trainer": {
-                "name": "14",
+                "name": "方嘉柏",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "14副練",
+                "name": "方嘉柏副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8473,7 +8473,7 @@
             },
             {
               "no": 1,
-              "name": "1 (4)",
+              "name": "傲雪神駒",
               "weight": 1,
               "overweight": "",
               "draw": 1,
@@ -8499,13 +8499,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "1",
+                "name": "沈集成",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "1副練",
+                "name": "沈集成副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8514,7 +8514,7 @@
             },
             {
               "no": 2,
-              "name": "2 (7)",
+              "name": "駿步騰飛",
               "weight": 2,
               "overweight": "",
               "draw": 2,
@@ -8540,13 +8540,13 @@
                 "count14d": 0
               },
               "trainer": {
-                "name": "2",
+                "name": "游達榮",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
               },
               "asstTrainer": {
-                "name": "2副練",
+                "name": "游達榮副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
@@ -8602,7 +8602,7 @@
             },
             {
               "no": 2,
-              "name": "\"2\" :",
+              "name": "重戴",
               "weight": 2,
               "overweight": "",
               "draw": 2,
