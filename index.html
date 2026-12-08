@@ -10928,7 +10928,7 @@
           const gear = (cells[colMap["配備"] ?? 22] || "-").trim();
 
           const cleanHName = normalizeHorseName(fullName);
-          const gallops14d = twMap.byNo.get(no) || twMap.byName.get(cleanHName) || [];
+          const gallops14d = (cleanHName && twMap.byName.get(cleanHName)) || twMap.byNo.get(no) || [];
 
           const jClean = jockey.replace(/\([^)]*\)/g, "").trim();
           const fastG = gallops14d.filter(g => g.type === "拍跳" || g.type === "單跳");
@@ -11016,7 +11016,7 @@
           const bestM = tailSlice.match(/(\d\.\d{2}\.\d{2})/);
           const bestTime = bestM ? bestM[1] : "-";
           const fullName = `${rawName} (${brandCode})`;
-          const twEntry = twMap.byNo.get(no) || twMap.byName.get(normalizeHorseName(rawName));
+          const twEntry = twMap.byName.get(normalizeHorseName(rawName)) || twMap.byNo.get(no);
           const gallops14d = twEntry ? twEntry.gallops14d : [];
           const fastG = gallops14d.filter(g => g.type !== "試閘");
           const jFast = fastG.filter(g => g.riderRole === "騎師").length;
@@ -11080,7 +11080,17 @@
       });
 
       const mergedHorses = liveRace.horses.map(liveH => {
-        const baseH = existingByNo.get(Number(liveH.no)) || existingByName.get(normalizeHorseName(liveH.name));
+        const liveCleanName = normalizeHorseName(liveH.name);
+        let baseH = liveCleanName ? existingByName.get(liveCleanName) : null;
+        if (!baseH) {
+          const byNoH = existingByNo.get(Number(liveH.no));
+          if (byNoH) {
+            const byNoCleanName = normalizeHorseName(byNoH.name);
+            if (!liveCleanName || !byNoCleanName || byNoCleanName === liveCleanName) {
+              baseH = byNoH;
+            }
+          }
+        }
         if (!baseH) return liveH;
 
         const sameDistRuns = (Array.isArray(baseH.sameDistRuns) && baseH.sameDistRuns.length > 0)
@@ -11337,9 +11347,15 @@
         const twUrl = `https://racing.hkjc.com/zh-hk/local/information/localtrackwork?racedate=${dateStr}&Racecourse=${venueCode}&RaceNo=${rNo}`;
         const twClassic = `https://racing.hkjc.com/racing/information/chinese/Trackwork/LocalTrackwork.aspx?RaceDate=${dateStr}&Racecourse=${venueCode}&RaceNo=${rNo}`;
 
+        const raceSpecificValidator = (text) => {
+          if (!isValidHkjcRacecardPayload(text)) return false;
+          const mRaceHdr = String(text).match(/第\s*(\d{1,2})\s*場\s*[-—]/);
+          if (mRaceHdr && parseInt(mRaceHdr[1], 10) !== Number(rNo)) return false;
+          return true;
+        };
         const rawRcHtml = (rNo === 1 && prefetchedRace1Raw)
           ? prefetchedRace1Raw
-          : await fetchUrlViaMultiProxy(rcUrl, 16000, isValidHkjcRacecardPayload, rcClassic);
+          : await fetchUrlViaMultiProxy(rcUrl, 16000, raceSpecificValidator, rcClassic);
 
         if (rawRcHtml) {
           if (rNo === 1) {
@@ -11633,11 +11649,14 @@
               existingDay.syncedAt = inDay.syncedAt || existingDay.syncedAt;
               return;
             }
-            const mergedRaces = inDay.races.map(ir => {
-              const er = (existingDay.races || []).find(x => x.raceNo === ir.raceNo);
-              return er ? mergeLiveRaceWithVerified(er, ir) : ir;
-            });
+            const mergedRaces = existingDay.isEntriesOnly
+              ? inDay.races
+              : inDay.races.map(ir => {
+                  const er = (existingDay.races || []).find(x => x.raceNo === ir.raceNo);
+                  return er ? mergeLiveRaceWithVerified(er, ir) : ir;
+                });
             existingDay.races = mergedRaces;
+            existingDay.isEntriesOnly = Boolean(inDay.isEntriesOnly);
             existingDay.label = inDay.label || existingDay.label;
             existingDay.going = inDay.going || existingDay.going;
             existingDay.syncedAt = inDay.syncedAt || existingDay.syncedAt;
@@ -11970,6 +11989,10 @@ def parse_trackwork_map(tw_html):
         if len(tds) < 4 or not re.fullmatch(r"\\d{1,2}", tds[0]):
             continue
         no = int(tds[0])
+        if no in tw_map:
+            continue
+        name_cell = re.sub(r"\s+", " ", tds[1]).strip() if len(tds) > 1 else ""
+        h_name = re.sub(r"\s*\([A-Z]\d+\).*$", "", name_cell.split("·")[0]).strip()
         gallops = []
         raw_fast = tds[3] if len(tds) > 3 else ""
         for m in re.finditer(r"(\\d{2}/\\d{2}):\\s*([^\\d]+?)\\s+((?:\\d{2}\\.\\d\\s*)+)\\(([\\d.:]+)\\)\\s*\\(([^)]+)\\)(?:\\s*([^\\d/]{2,14}))?", raw_fast):
@@ -11991,6 +12014,8 @@ def parse_trackwork_map(tw_html):
                 "rider": rider.strip(), "note": f"官方{'拍跳' if is_pair else '單跳'}紀錄", "riderRole": "workRider"
             })
         tw_map[no] = gallops
+        if h_name:
+            tw_map[f"name:{h_name}"] = gallops
     return tw_map
 
 def parse_racecard_html(rc_html, tw_html, race_no, date_iso):
@@ -12051,7 +12076,8 @@ def parse_racecard_html(rc_html, tw_html, race_no, date_iso):
                 days_raw = re.sub(r"\\D", "", tds[i_days]) if 0 <= i_days < len(tds) else ""
                 days_since = int(days_raw) if days_raw else None
                 gear = tds[i_gear] if 0 <= i_gear < len(tds) else ""
-                gallops = tw_map.get(no, [])
+                clean_h_name = re.sub(r"\s*\([A-Z]\d+\)\s*", "", name).strip()
+                gallops = tw_map.get(f"name:{clean_h_name}") or tw_map.get(no, [])
                 horses.append({
                     "no": no, "name": full_name, "weight": wt, "overweight": "", "draw": draw,
                     "rating": rt, "ratingDiff": "", "bodyWeight": bw, "bodyWeightDiff": "",
