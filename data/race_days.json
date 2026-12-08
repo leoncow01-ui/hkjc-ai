@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T07:55:57+08:00",
+  "updatedAt": "2026-12-08T19:16:11+08:00",
   "raceDays": [
     {
       "id": "2026-12-09-HV",
@@ -9,7 +9,7 @@
       "venue": "跑馬地",
       "isVerifiedOfficial": true,
       "isLiveCrawled": true,
-      "syncedAt": "2026-12-08T07:55:35+08:00",
+      "syncedAt": "2026-12-08T19:15:49+08:00",
       "label": "2026-12-09 跑馬地賽事（GitHub Actions 自動同步 · 共9場）",
       "races": [
         {
@@ -619,47 +619,6 @@
               },
               "asstTrainer": {
                 "name": "游達榮副練",
-                "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
-              },
-              "gallops14d": []
-            },
-            {
-              "no": 2,
-              "name": "怡昌奇兵",
-              "weight": 2,
-              "overweight": "",
-              "draw": 2,
-              "rating": 2,
-              "ratingDiff": "2",
-              "bodyWeight": 2,
-              "bodyWeightDiff": "0",
-              "bestTime": "",
-              "age": 4,
-              "gear": "2",
-              "priorityNote": "正選",
-              "runningStyle": "前領",
-              "styleNote": "馬會 2026-12-09 自動同步排位",
-              "recentForm": "2",
-              "daysSinceLastRun": null,
-              "isQuickUnder8d": false,
-              "isQuickBackup14d": false,
-              "sameDistRuns": [],
-              "jockey": {
-                "name": "2",
-                "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
-              },
-              "trainer": {
-                "name": "桂福特",
-                "pairCount14d": 0,
-                "fastCount14d": 0,
-                "count14d": 0
-              },
-              "asstTrainer": {
-                "name": "桂福特副練",
                 "pairCount14d": 0,
                 "fastCount14d": 0,
                 "count14d": 0
