@@ -12006,8 +12006,8 @@ def parse_trackwork_map(tw_html):
         no = int(tds[0])
         if no in tw_map:
             continue
-        name_cell = re.sub(r"\s+", " ", tds[1]).strip() if len(tds) > 1 else ""
-        h_name = re.sub(r"\s*\([A-Z]\d+\).*$", "", name_cell.split("·")[0]).strip()
+        name_cell = re.sub(r"\\s+", " ", tds[1]).strip() if len(tds) > 1 else ""
+        h_name = re.sub(r"\\s*\\([A-Z]\\d+\\).*$", "", name_cell.split("·")[0]).strip()
         gallops = []
         raw_fast = tds[3] if len(tds) > 3 else ""
         for m in re.finditer(r"(\\d{2}/\\d{2}):\\s*([^\\d]+?)\\s+((?:\\d{2}\\.\\d\\s*)+)\\(([\\d.:]+)\\)\\s*\\(([^)]+)\\)(?:\\s*([^\\d/]{2,14}))?", raw_fast):
@@ -12091,7 +12091,7 @@ def parse_racecard_html(rc_html, tw_html, race_no, date_iso):
                 days_raw = re.sub(r"\\D", "", tds[i_days]) if 0 <= i_days < len(tds) else ""
                 days_since = int(days_raw) if days_raw else None
                 gear = tds[i_gear] if 0 <= i_gear < len(tds) else ""
-                clean_h_name = re.sub(r"\s*\([A-Z]\d+\)\s*", "", name).strip()
+                clean_h_name = re.sub(r"\\s*\\([A-Z]\\d+\\)\\s*", "", name).strip()
                 gallops = tw_map.get(f"name:{clean_h_name}") or tw_map.get(no, [])
                 horses.append({
                     "no": no, "name": full_name, "weight": wt, "overweight": "", "draw": draw,
@@ -12152,6 +12152,9 @@ def main():
             page.goto(rc_url, wait_until="networkidle", timeout=30000)
             rc_html = page.content()
             if "馬匹編號" not in rc_html and "馬號" not in rc_html:
+                break
+            rc_text = BeautifulSoup(rc_html, "html.parser").get_text(" ", strip=True)
+            if not re.search(rf"第\\s*{rno}\\s*場\\s*[-—]", rc_text):
                 break
             page.goto(tw_url, wait_until="networkidle", timeout=30000)
             tw_html = page.content()
@@ -12217,10 +12220,13 @@ if __name__ == "__main__":
 
 on:
   schedule:
-    # 香港時間 (UTC+8)：逢週一、週四 14:30（排位公佈後）及週三、週六、週日 09:30 自動更新
-    - cron: '30 6 * * 1,4'
-    - cron: '30 1 * * 0,3,6'
+    # 每天 24 小時、每 30 分鐘自動更新一次
+    - cron: '*/30 * * * *'
   workflow_dispatch:
+
+concurrency:
+  group: hkjc-auto-sync
+  cancel-in-progress: false
 
 permissions:
   contents: write
