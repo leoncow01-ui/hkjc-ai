@@ -10571,7 +10571,13 @@
         });
       } catch (e) {}
 
-      if (extracted.length > 0) return extracted;
+      // Only short-circuit on HTML tables if at least one looks like a real data table;
+      // otherwise continue to Markdown pipe-table extraction (critical for r.jina.ai output!)
+      const hasDataHtmlTable = extracted.some(t => {
+        const txt = t.text || "";
+        return (txt.includes("馬名") && (txt.includes("負磅") || txt.includes("練馬師"))) || txt.includes("快操") || txt.includes("試閘");
+      });
+      if (hasDataHtmlTable) return extracted;
 
       // 2. Fallback: parse Markdown pipe tables (| col1 | col2 | ... |)
       const lines = String(rawText).split(/\r?\n/);
@@ -10585,7 +10591,10 @@
       };
 
       for (const rawLine of lines) {
-        const line = rawLine.trim();
+        // Strip Markdown images & unwrap Markdown links before splitting on '|'
+        const line = rawLine.trim()
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+          .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
         if (line.includes("|") && (line.startsWith("|") || line.split("|").length >= 4)) {
           let parts = line.split("|");
           if (parts.length > 0 && parts[0].trim() === "") parts = parts.slice(1);
@@ -10974,12 +10983,19 @@
     function parseHkjcRacecardAndTrackworkText(rawText, raceNo, racedateParam, venueCode, rawTrackworkHtml = null) {
       let plainText = String(rawText || "");
       try {
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(rawText, "text/html");
-        if (doc.body && doc.body.innerText && doc.body.innerText.trim().length > 50) {
-          plainText = doc.body.innerText;
+        if (plainText.includes("<") && plainText.includes(">")) {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(rawText, "text/html");
+          doc.querySelectorAll("script, style, nav, footer").forEach(el => el.remove());
+          if (doc.body && doc.body.innerText && doc.body.innerText.trim().length > 50) {
+            plainText = doc.body.innerText;
+          }
         }
       } catch (e) {}
+      // Clean Markdown links/images/pipes in plainText for clean regex fallback
+      plainText = plainText
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
 
       const raceDateISO = String(racedateParam || getLocalTodayISO()).split("/").join("-");
 
@@ -11210,22 +11226,28 @@
         });
       });
 
-      // Plain-text fallback parser for Ctrl+A copy directly from HKJC Angular racecard page
-      // Example line/token pattern: "1 12/8/1/6/4/7 風火猴王 J511 129 艾道拿 5 游達榮 - 54 0 - 1.09.35 ..."
+      // Plain-text / Markdown fallback parser anchored on HKJC Brand Code ([A-Z]\d{3})
+      // Works for Ctrl+A copy AND r.jina.ai Markdown even when pipe tables are flattened or have silk images
       if (horses.length === 0) {
-        const flat = plainText.replace(/\r/g, "\n");
-        const reHorse = /(?:^|[\s\n])(\d{1,2})\s+([\d\/\-]{1,20})\s+([\u4e00-\u9fff]{2,8})\s+([A-Z]\d{3})\s+(1[0-4]\d)\s+([\u4e00-\u9fff]{2,6}(?:\(-\d+\))?)\s+(?:\+\d+\s+)?(\d{1,2})\s+([\u4e00-\u9fff]{2,5})/g;
+        const flat = plainText.replace(/\r/g, "\n").replace(/\|/g, " ").replace(/\*\*/g, "");
+        const reBrand = /([\u4e00-\u9fffA-Za-z0-9\s\/\-]{1,60}?)\s+([\u4e00-\u9fff]{2,8})\s+([A-Z]\d{3})\s+(1[0-4]\d)\s+([\u4e00-\u9fff]{2,6}(?:\s*\([-+]?\d+\))?)\s+(?:\+\d+\s+)?(\d{1,2}|退出|-)\s+([\u4e00-\u9fff]{2,5})/g;
         let m;
-        while ((m = reHorse.exec(flat)) !== null) {
-          const no = parseInt(m[1], 10);
+        while ((m = reBrand.exec(flat)) !== null) {
+          const prefix = m[1].trim();
+          const mNoForm = prefix.match(/(?:^|\s)(\d{1,2})(?:\s+([\d\/\-]{1,20}))?\s*$/);
+          if (!mNoForm) continue;
+          const no = parseInt(mNoForm[1], 10);
           if (isNaN(no) || no < 1 || no > 14 || horses.some(h => h.no === no)) continue;
-          const recentForm = (m[2] || "-").replace(/\//g, "-");
-          const rawName = m[3];
-          const brandCode = m[4];
-          const weight = parseInt(m[5], 10) || 125;
-          const jockey = m[6];
-          const draw = parseInt(m[7], 10) || no;
-          const trainer = m[8];
+          const recentForm = (mNoForm[2] || "-").replace(/\//g, "-");
+          const rawName = m[2].trim();
+          const brandCode = m[3];
+          const weight = parseInt(m[4], 10) || 125;
+          const jockey = m[5].replace(/\s+/g, "");
+          const drawRaw = m[6];
+          if (drawRaw === "退出" || drawRaw === "-" || jockey.includes("退出")) continue;
+          const draw = parseInt(drawRaw, 10);
+          if (isNaN(draw) || draw < 1 || draw > 14) continue;
+          const trainer = m[7].trim();
           const tailSlice = flat.slice(m.index + m[0].length, m.index + m[0].length + 140);
           const ratingM = tailSlice.match(/^\s*(?:-|\d+)\s+(\d{2,3})\s+([-+]?\d+|-)/);
           const rating = ratingM ? parseInt(ratingM[1], 10) : 50;
@@ -11598,7 +11620,7 @@
           if (anyFullHdr && parseInt(anyFullHdr[1], 10) !== Number(rNo)) return false;
           return Number(rNo) === 1 || new RegExp(`RaceNo=${rNo}\\b`, "i").test(String(text));
         };
-        const rawRcHtml = (rNo === 1 && prefetchedRace1Raw)
+        let rawRcHtml = (rNo === 1 && prefetchedRace1Raw)
           ? prefetchedRace1Raw
           : await fetchUrlViaMultiProxy(rcUrl, 16000, raceSpecificValidator, rcClassic);
 
@@ -11609,9 +11631,20 @@
               maxRaces = meta1.totalRaces;
             }
           }
-          const rawTwHtml = await fetchUrlViaMultiProxy(twUrl, 12000, isValidHkjcTrackworkPayload, twClassic);
-          const parsedRace = parseHkjcRacecardAndTrackworkText(rawRcHtml, rNo, dateStr, venueCode, rawTwHtml);
+          let parsedRace = parseHkjcRacecardAndTrackworkText(rawRcHtml, rNo, dateStr, venueCode, null);
+          if ((!parsedRace || !parsedRace.horses || parsedRace.horses.length < 3) && rNo === 1 && prefetchedRace1Raw) {
+            // Prefetched page (e.g. parameterless markdown) didn't parse cleanly; retry explicit Race 1 URL
+            const retryRc = await fetchUrlViaMultiProxy(rcUrl, 16000, raceSpecificValidator, rcClassic);
+            if (retryRc) {
+              rawRcHtml = retryRc;
+              parsedRace = parseHkjcRacecardAndTrackworkText(rawRcHtml, rNo, dateStr, venueCode, null);
+            }
+          }
           if (parsedRace && parsedRace.horses && parsedRace.horses.length >= 3) {
+            const rawTwHtml = await fetchUrlViaMultiProxy(twUrl, 12000, isValidHkjcTrackworkPayload, twClassic);
+            if (rawTwHtml) {
+              parsedRace = parseHkjcRacecardAndTrackworkText(rawRcHtml, rNo, dateStr, venueCode, rawTwHtml);
+            }
             const existingRace = (existing && !existing.isEntriesOnly && existing.races) ? existing.races.find(x => x.raceNo === rNo) : null;
             crawledRacesMap.set(rNo, mergeLiveRaceWithVerified(existingRace, parsedRace));
             appendSyncLog(`✅ 第 ${rNo} 場完成（${parsedRace.horses.length} 駒${rawTwHtml ? "＋21日晨操" : ""}）[${_lastSuccessfulProxyName || "live"}]`, "emerald");
