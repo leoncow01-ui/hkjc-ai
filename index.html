@@ -10263,6 +10263,7 @@
     }
 
     let _jinaCooldownUntil = 0;
+    let _fetchingLiveStartedAt = 0;
 
     async function fetchUrlViaMultiProxy(targetUrl, timeoutMs = 15000, validatorFn = null, classicFallbackUrl = null) {
       const proxyBuilders = [
@@ -10270,7 +10271,8 @@
         { name: "corsproxy", build: url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`, isJson: false, jsRendered: false },
         { name: "codetabs", build: url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`, isJson: false, jsRendered: false },
         { name: "allorigins-get", build: url => `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, isJson: true, jsRendered: false },
-        { name: "jina-js", build: url => `https://r.jina.ai/${url}`, isJson: false, jsRendered: true }
+        { name: "jina-js", build: url => `https://r.jina.ai/${url}`, isJson: false, jsRendered: true },
+        { name: "corsproxy-org", build: url => `https://corsproxy.org/?${encodeURIComponent(url)}`, isJson: false, jsRendered: false }
       ];
 
       // Broadened default validator supporting both 馬匹編號 and 馬號
@@ -10287,22 +10289,23 @@
       const tryProxy = async (pIdx, urlToFetch) => {
         const proxy = proxyBuilders[pIdx];
         if (proxy.jsRendered && Date.now() < _jinaCooldownUntil) {
-          throw new Error("jina_cooldown");
+          const waitMs = Math.min(3500, _jinaCooldownUntil - Date.now());
+          if (waitMs > 0) await new Promise(r => setTimeout(r, waitMs));
         }
         const controller = new AbortController();
         controllers.push(controller);
-        const effTimeout = proxy.jsRendered ? Math.max(timeoutMs, 18000) : Math.min(timeoutMs, 10000);
+        const effTimeout = proxy.jsRendered ? Math.max(timeoutMs, 22000) : Math.min(timeoutMs, 10000);
         const timer = setTimeout(() => controller.abort(), effTimeout);
         try {
           const reqUrl = proxy.build(urlToFetch);
           const fetchOpts = { signal: controller.signal, cache: "no-store" };
           if (proxy.jsRendered) {
-            fetchOpts.headers = { "Accept": "text/plain" };
+            fetchOpts.headers = { "Accept": "text/plain", "X-Return-Format": "markdown" };
           }
           const resp = await fetch(reqUrl, fetchOpts);
           clearTimeout(timer);
           if (resp.status === 429 && proxy.jsRendered) {
-            _jinaCooldownUntil = Date.now() + 25000;
+            _jinaCooldownUntil = Date.now() + 3000;
             throw new Error("http_429");
           }
           if (!resp.ok) throw new Error("http_" + resp.status);
@@ -10483,15 +10486,15 @@
         }
       }
 
-      // Pattern 4: HKJC DD/MM/YYYY (e.g. "02/12/2026 跑馬地") or YYYY/MM/DD
+      // Pattern 4: HKJC DD/MM/YYYY or DD-MM-YYYY or YYYY/MM/DD or YYYY-MM-DD
       if (!yyyy) {
-        const mDmy = text.match(/\b(0?[1-9]|[12]\d|3[01])\/(0?[1-9]|1[0-2])\/(20\d{2})\b/);
+        const mDmy = text.match(/\b(0?[1-9]|[12]\d|3[01])[\/\-](0?[1-9]|1[0-2])[\/\-](20\d{2})\b/);
         if (mDmy) {
           dd = pad2(mDmy[1]);
           mm = pad2(mDmy[2]);
           yyyy = mDmy[3];
         } else {
-          const mYmd = text.match(/\b(20\d{2})\/(0?[1-9]|1[0-2])\/(0?[1-9]|[12]\d|3[01])\b/);
+          const mYmd = text.match(/\b(20\d{2})[\/\-](0?[1-9]|1[0-2])[\/\-](0?[1-9]|[12]\d|3[01])\b/);
           if (mYmd) {
             yyyy = mYmd[1];
             mm = pad2(mYmd[2]);
@@ -10600,7 +10603,7 @@
 
     function isValidHkjcTrackworkPayload(text) {
       if (!text || text.length < 300) return false;
-      return (text.includes("快操") || text.includes("試閘")) && /\d{2}\/\d{2}:/.test(text);
+      return (text.includes("快操") || text.includes("試閘")) && /\d{2}\/\d{2}(?:\s*:|\s+)/.test(text);
     }
 
     function isValidHkjcEntriesPayload(text) {
@@ -10874,18 +10877,26 @@
         let startRowIdx = 0;
         for (let rIdx = 0; rIdx < Math.min(3, rows.length); rIdx++) {
           const hCells = rows[rIdx].map(c => c.replace(/\s+/g, ""));
-          const hasNoHdr = hCells.includes("馬匹編號") || hCells.includes("馬號");
-          if (hasNoHdr && hCells.includes("馬名") && hCells.includes("檔位")) {
+          const hasNoHdr = hCells.some(c => c.includes("馬匹編號") || c.includes("馬號"));
+          const hasNameHdr = hCells.some(c => c.includes("馬名"));
+          const hasDrawHdr = hCells.some(c => c.includes("檔位"));
+          if (hasNoHdr && hasNameHdr && hasDrawHdr) {
             colMap = {};
             hCells.forEach((hName, cIdx) => {
               if (colMap[hName] === undefined) colMap[hName] = cIdx;
             });
-            if (colMap["馬匹編號"] === undefined && colMap["馬號"] !== undefined) {
-              colMap["馬匹編號"] = colMap["馬號"];
-            }
-            if (colMap["6次近績"] === undefined && colMap["近績"] !== undefined) {
-              colMap["6次近績"] = colMap["近績"];
-            }
+            const findCol = (keys) => {
+              for (const k of keys) {
+                if (colMap[k] !== undefined) return colMap[k];
+                const idx = hCells.findIndex(c => c.includes(k));
+                if (idx >= 0) return idx;
+              }
+              return undefined;
+            };
+            if (colMap["馬匹編號"] === undefined) colMap["馬匹編號"] = findCol(["馬匹編號", "馬號"]);
+            if (colMap["6次近績"] === undefined) colMap["6次近績"] = findCol(["6次近績", "近績"]);
+            if (colMap["馬名"] === undefined) colMap["馬名"] = findCol(["馬名"]);
+            if (colMap["檔位"] === undefined) colMap["檔位"] = findCol(["檔位"]);
             startRowIdx = rIdx + 1;
             break;
           }
@@ -11274,7 +11285,7 @@
           const m = extractMeetingMetaFromHkjcText(text);
           if (!m || m.dateISO !== targetDateISO) return false;
           const plain = String(text).replace(/<[^>]+>/g, " ");
-          const mRaceHdr = plain.match(/第\s*(\d{1,2})\s*場\s*[-—]/);
+          const mRaceHdr = plain.match(/第\s*(\d{1,2})\s*場(?:\s*[-—(（:]|\s+\d{1,2}:\d{2}|\s)/);
           if (!mRaceHdr || parseInt(mRaceHdr[1], 10) !== Number(rNo)) return false;
           return true;
         };
@@ -11309,7 +11320,7 @@
 
     // Core Full-Day Live Fetcher (Decoupled from Modal; supports parallel batch fetching & prefetched Race 1)
     async function fetchFullHkjcRaceDay(dateStr, venueCode, options = {}) {
-      if (appState.isFetchingLive) return { ok: false, reason: "busy" };
+      if (appState.isFetchingLive && (Date.now() - _fetchingLiveStartedAt) < 90000) return { ok: false, reason: "busy" };
       if (!dateStr || dateStr.split("/").length !== 3 || dateStr.length !== 10) {
         return { ok: false, reason: "invalid_date" };
       }
@@ -11335,6 +11346,7 @@
 
       if (progressBox) progressBox.classList.remove("hidden");
       appState.isFetchingLive = true;
+      _fetchingLiveStartedAt = Date.now();
       updateAutoDiscoverBadge(`⏳ 自動同步 ${dateISO} (${venueCode})...`, "amber");
 
       if (badge) {
@@ -11364,7 +11376,7 @@
           const m = extractMeetingMetaFromHkjcText(text);
           if (!m || m.dateISO !== dateISO) return false;
           const plain = String(text).replace(/<[^>]+>/g, " ");
-          const mRaceHdr = plain.match(/第\s*(\d{1,2})\s*場\s*[-—]/);
+          const mRaceHdr = plain.match(/第\s*(\d{1,2})\s*場(?:\s*[-—(（:]|\s+\d{1,2}:\d{2}|\s)/);
           if (!mRaceHdr || parseInt(mRaceHdr[1], 10) !== Number(rNo)) return false;
           return true;
         };
@@ -11398,18 +11410,20 @@
         const r1Ok = await fetchSingleRace(1);
 
         if (r1Ok) {
-          // Fetch remaining races in gentle batches of 2 (avoids 429 rate-limits on public proxies)
+          // Pace remaining races gently (1 at a time when using jina-js to avoid HTTP 429 rate limits)
           const remaining = [];
           for (let rNo = 2; rNo <= maxRaces; rNo++) remaining.push(rNo);
           let completed = 1;
-          for (let i = 0; i < remaining.length; i += 2) {
-            const batch = remaining.slice(i, i + 2);
+          const batchSize = _lastSuccessfulProxyName === "jina-js" ? 1 : 2;
+          const delayMs = _lastSuccessfulProxyName === "jina-js" ? 900 : 250;
+          for (let i = 0; i < remaining.length; i += batchSize) {
+            const batch = remaining.slice(i, i + batchSize);
             setProgress(completed, `正在同步 ${dateStr} (${venueCode}) 第 ${batch.join("、")} 場（共 ${maxRaces} 場）...`);
             await Promise.all(batch.map(rNo => fetchSingleRace(rNo)));
             completed += batch.length;
             setProgress(completed, `已完成 ${completed}/${maxRaces} 場排位與21日晨操同步...`);
-            if (i + 2 < remaining.length) {
-              await new Promise(r => setTimeout(r, 250));
+            if (i + batchSize < remaining.length) {
+              await new Promise(r => setTimeout(r, delayMs));
             }
           }
         } else if (!existing) {
@@ -11704,9 +11718,8 @@
         saveAppState();
         renderAll();
 
-        const todayISO = getLocalTodayISO();
         const curDay = getCurrentDay();
-        const hasUpcoming = (appState.raceDays || []).some(d => (d.dateISO || "") >= todayISO && !d.isEntriesOnly);
+        const hasUpcoming = (appState.raceDays || []).some(d => !isRaceDayFinishedHKT(d) && !d.isEntriesOnly);
         _lastCloudFeedUpdatedAt = payload.updatedAt || new Date().toISOString();
         const shortUpdated = _lastCloudFeedUpdatedAt.replace("T", " ").slice(0, 16);
 
@@ -11747,10 +11760,11 @@
 
     // Fully Automatic Next-Race-Day Discovery & Updater (Cloud JSON First -> Multi-Proxy Fallback)
     async function autoSyncUpcomingRaceDayIfNeeded(forceCheck = false) {
-      if (appState.isFetchingLive) return;
+      if (appState.isFetchingLive && (Date.now() - _fetchingLiveStartedAt) < 90000) return;
+      if (appState.isFetchingLive) appState.isFetchingLive = false;
       const nowMs = Date.now();
       const todayISO = getLocalTodayISO();
-      const hasUpcomingLoaded = (appState.raceDays || []).some(d => (d.dateISO || "") >= todayISO && !d.isEntriesOnly);
+      const hasUpcomingLoaded = (appState.raceDays || []).some(d => !isRaceDayFinishedHKT(d) && !d.isEntriesOnly);
       // Use 8-min cooldown only when an upcoming race day is already synced; otherwise retry after 45s
       const cooldownMs = (hasUpcomingLoaded && _lastAutoDiscoverOk) ? (8 * 60 * 1000) : (45 * 1000);
       if (!forceCheck && _lastCheckedDateISO === todayISO && (nowMs - _lastAutoDiscoverAt) < cooldownMs) {
@@ -12129,7 +12143,12 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(locale="zh-HK")
-        page.goto("https://racing.hkjc.com/zh-hk/local/information/racecard", wait_until="networkidle", timeout=30000)
+        page.goto("https://racing.hkjc.com/zh-hk/local/information/racecard", wait_until="domcontentloaded", timeout=30000)
+        try:
+            page.wait_for_selector("table", timeout=20000)
+            page.wait_for_timeout(1500)
+        except Exception:
+            pass
         html0 = page.content()
 
         if args.date:
@@ -12149,14 +12168,24 @@ def main():
         for rno in range(1, 13):
             rc_url = f"https://racing.hkjc.com/zh-hk/local/information/racecard?racedate={date_str}&Racecourse={venue}&RaceNo={rno}"
             tw_url = f"https://racing.hkjc.com/zh-hk/local/information/localtrackwork?racedate={date_str}&Racecourse={venue}&RaceNo={rno}"
-            page.goto(rc_url, wait_until="networkidle", timeout=30000)
+            page.goto(rc_url, wait_until="domcontentloaded", timeout=30000)
+            try:
+                page.wait_for_selector("table", timeout=18000)
+                page.wait_for_timeout(1200)
+            except Exception:
+                pass
             rc_html = page.content()
             if "馬匹編號" not in rc_html and "馬號" not in rc_html:
                 break
             rc_text = BeautifulSoup(rc_html, "html.parser").get_text(" ", strip=True)
-            if not re.search(rf"第\\s*{rno}\\s*場\\s*[-—]", rc_text):
+            if not re.search(rf"第\\s*{rno}\\s*場", rc_text):
                 break
-            page.goto(tw_url, wait_until="networkidle", timeout=30000)
+            page.goto(tw_url, wait_until="domcontentloaded", timeout=30000)
+            try:
+                page.wait_for_selector("table", timeout=12000)
+                page.wait_for_timeout(800)
+            except Exception:
+                pass
             tw_html = page.content()
             race_obj = parse_racecard_html(rc_html, tw_html, rno, date_iso)
             if not race_obj["horses"]:
@@ -12166,7 +12195,8 @@ def main():
         browser.close()
 
     if not races:
-        raise SystemExit("[!] 未能取得有效排位資料（可能尚未公佈排位）")
+        print("[!] 目前馬會官網尚未公佈有效排位資料，保留現有資料不覆寫。")
+        return
 
     venue_zh = "跑馬地" if venue == "HV" else "沙田"
     day_obj = {
