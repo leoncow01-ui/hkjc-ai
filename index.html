@@ -2916,7 +2916,20 @@
         const claimMatch = (h.jockey ? h.jockey.name : "").match(/-(\d+)/);
         const claimLbs = claimMatch ? parseInt(claimMatch[1], 10) : 0;
         const declaredWeight = Number(h.weight) || 126;
-        const effectiveWeight = declaredWeight - claimLbs;
+        const rawEffectiveWeight = declaredWeight - claimLbs;
+        const mPre = rawMetrics[i] || {};
+        const gearPre = parseGearChangeInfo(h.gear);
+        const daysPre = (mPre.daysSince !== null && !isNaN(mPre.daysSince)) ? mPre.daysSince : (Number(h.daysSinceLastRun) || null);
+        const teamTotalPre = Number(mPre.teamTotal || 0);
+        const maxTeamPre = Math.max(mPre.jCount || 0, mPre.tCount || 0, mPre.aCount || 0);
+        const isPreKillHorse = (
+          (teamTotalPre >= 2 || maxTeamPre >= 2) ||
+          Boolean(mPre.isQuick14d || (daysPre !== null && daysPre >= 1 && daysPre <= 14)) ||
+          Boolean(gearPre.hasGearChange) ||
+          Boolean(mPre.isSub22SoloPair)
+        );
+        const killWeightDiscountLbs = isPreKillHorse ? 6 : 0;
+        const effectiveWeight = rawEffectiveWeight - killWeightDiscountLbs;
 
         const parsedCandidates = (h.sameDistRuns || []).map((r, rIdx) => {
           const dLabel = String(r.date || "");
@@ -2976,6 +2989,8 @@
             bestRawRun: null,
             runConsistency: 0.5,
             effectiveWeight,
+            rawEffectiveWeight,
+            killWeightDiscountLbs,
             claimLbs
           };
         }
@@ -2999,6 +3014,8 @@
           bestRawRun,
           runConsistency,
           effectiveWeight,
+          rawEffectiveWeight,
+          killWeightDiscountLbs,
           claimLbs
         };
       });
@@ -3073,6 +3090,8 @@
         const wa = weightAdjustedTimes[idx];
         const ls = lastSplits[idx];
         const effectiveWeight = wa.effectiveWeight;
+        const rawEffectiveWeight = wa.rawEffectiveWeight ?? wa.effectiveWeight;
+        const killWeightDiscountLbs = wa.killWeightDiscountLbs || 0;
         const claimLbs = wa.claimLbs;
         const weightDiffFrom126 = effectiveWeight - 126;
         const raceWeightDeltaSec = Math.round(weightDiffFrom126 * effectiveLbsFactor * 100) / 100;
@@ -3172,7 +3191,7 @@
 
         return {
           horse, idx, m, wa, ls, gearInfo, formObj,
-          effectiveWeight, claimLbs, weightDiffFrom126, raceWeightDeltaSec, raceWeightDeltaStr,
+          effectiveWeight, rawEffectiveWeight, killWeightDiscountLbs, claimLbs, weightDiffFrom126, raceWeightDeltaSec, raceWeightDeltaStr,
           equal126PredSec, equal126SegInfo, predFinishSec, hasValidTime,
           formComposite, splitWorkComposite, connCdScore, weightGoingScore,
           jWinRate, tWinRate, cdTop4Rate, jStarts, tStarts,
@@ -3531,6 +3550,8 @@
           isShaTin,
           isAWT,
           effectiveWeight: f.effectiveWeight,
+          rawEffectiveWeight: f.rawEffectiveWeight,
+          killWeightDiscountLbs: f.killWeightDiscountLbs,
           claimLbs: f.claimLbs,
           weightDiffFrom126: f.weightDiffFrom126,
           raceWeightDeltaSec: f.raceWeightDeltaSec,
@@ -3741,7 +3762,7 @@
         };
       });
 
-      // --- Step 6: Post-Prediction 4-Condition 博殺馬 +3% 優化評分加乘 (不改動預計完成時間) ---
+      // --- Step 6: Post-Prediction 4-Condition 博殺馬 +7.5% 優化評分加乘（原+3%加強至2.5倍；負磅已於 Step 1 按實際減 6 磅計算） ---
       // 條件: (1) 騎練副練親操≥2次 / (2) 14日內再出 / (3) 更改配備 / (4) 單跳/拍跳<22秒
       scored.forEach(item => {
         const cr = item.customRules || {};
@@ -3753,7 +3774,7 @@
 
         const killHitCount = killHits.length;
         const isKillHorse = killHitCount >= 1;
-        const killMultiplier = isKillHorse ? 1.03 : 1.00;
+        const killMultiplier = isKillHorse ? 1.075 : 1.00;
 
         item.killHitCount = killHitCount;
         item.killHits = killHits;
@@ -3765,17 +3786,17 @@
         item.killTimeSavedSec = 0;
 
         if (isKillHorse) {
-          // 僅對 AI 優化評分加乘 +3%（不加快預計完成時間）
-          item.aiScore = Math.min(99.5, Math.round(item.aiScore * 1.03 * 10) / 10);
+          // 僅對 AI 優化評分加乘 +7.5%（原+3%加強至2.5倍，不加快預計完成時間）
+          item.aiScore = Math.min(99.5, Math.round(item.aiScore * killMultiplier * 10) / 10);
           item.killScoreAdded = Math.round((item.aiScore - item.baseAiScorePreKill) * 10) / 10;
-          item._rawBoostedWin = item.winProb * 1.03;
+          item._rawBoostedWin = item.winProb * killMultiplier;
         } else {
           item.killScoreAdded = 0;
           item._rawBoostedWin = item.winProb;
         }
       });
 
-      // Re-normalize winProb across field after +3% 博殺馬 boost
+      // Re-normalize winProb across field after +7.5% (2.5x) 博殺馬 boost
       const sumBoostedWin = scored.reduce((acc, x) => acc + x._rawBoostedWin, 0) || 100;
       scored.forEach(item => {
         const normWin = Math.round((item._rawBoostedWin / sumBoostedWin) * 1000) / 10;
@@ -3810,7 +3831,7 @@
         const pros = [];
         const cons = [];
         if (item.isKillHorse) {
-          pros.push(`🔥【博殺馬 +3% 優化評分】命中 ${item.killHitCount}/4 項條件（${item.killHits.join(" · ")}），AI 優化評分由 ${item.baseAiScorePreKill} 提升至 ${item.aiScore} (+${item.killScoreAdded.toFixed(1)}分)`);
+          pros.push(`🔥【博殺馬 +7.5% 優化評分 · 負磅-6磅】命中 ${item.killHitCount}/4 項條件（${item.killHits.join(" · ")}），AI 預測負磅按實際減6磅計算（${item.rawEffectiveWeight}→${item.effectiveWeight}磅），優化評分由 ${item.baseAiScorePreKill} 提升至 ${item.aiScore} (+${item.killScoreAdded.toFixed(1)}分)`);
         }
 
         if (zf.speed >= 0.35 || item.predTimeRank <= 3) {
@@ -3854,7 +3875,7 @@
           : (item.aiRank === 2
             ? "【融合模型次選 #2】"
             : (item.isRecommendedDarkHorse ? "【融合模型三選 #3】" : `【融合模型排名 #${item.aiRank}】`));
-        const killVerdictTag = item.isKillHorse ? ` 🔥博殺馬(中${item.killHitCount}/4 · 優化評分+3%至${item.aiScore})` : "";
+        const killVerdictTag = item.isKillHorse ? ` 🔥博殺馬(中${item.killHitCount}/4 · 優化評分+7.5%至${item.aiScore})` : "";
         item.detailedVerdict = `${rolePrefix}迴歸評分 ${item.regScore} × 步速空間 ${item.paceSpatialScore}（${ps.laneLabel} · ${paceLabelZh}）${killVerdictTag}，蒙地卡羅勝率 ${item.winProb}%、入三甲率 ${item.placeProb}%。`;
       });
 
@@ -4312,7 +4333,7 @@
           </div>
           ${item.isKillHorse ? `
           <div class="pt-1 border-t border-rose-500/30 flex flex-wrap items-center gap-1 text-[10px]">
-            <span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-extrabold">🔥博殺馬 · 優化評分+3%</span>
+            <span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-extrabold">🔥博殺馬 · 負磅-6磅 · 優化評分+7.5%</span>
             ${(item.killHits || []).map(k => `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/40 font-semibold">${k}</span>`).join("")}
           </div>` : ""}
         </div>
@@ -4503,39 +4524,54 @@
           const reasonsHtml = prosHtml + consHtml;
 
           return `
-            <div onclick="openDetailModal(${h.no})" class="cursor-pointer rounded-xl border ${metaLabel.borderCls} p-3 transition hover:scale-[1.01] flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-1 mb-2">
+            <div onclick="openDetailModal(${h.no})" class="cursor-pointer min-w-0 overflow-hidden rounded-xl border ${metaLabel.borderCls} p-3.5 transition hover:scale-[1.01] hover:shadow-lg flex flex-col justify-between">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
                   <span class="px-2 py-0.5 rounded text-[10px] font-bold ${metaLabel.badgeCls}">${metaLabel.title}</span>
-                  <span class="font-mono text-xs font-bold text-indigo-300">優化評分 ${item.aiScore}</span>
+                  <span class="px-2 py-0.5 rounded bg-indigo-500/15 border border-indigo-400/30 font-mono text-[11px] font-bold text-indigo-300">優化評分 ${item.aiScore}</span>
                 </div>
-                <div class="flex items-baseline justify-between gap-1">
-                  <div class="font-bold text-sm text-white flex items-center gap-1.5 flex-wrap">
+                <div class="space-y-1">
+                  <div class="font-bold text-sm sm:text-base text-white flex items-center gap-1.5 flex-wrap leading-snug">
                     <span>#${h.no} ${h.name}</span>
-                    ${item.metrics.isQuick14d ? `<span class="px-1.5 py-0.2 rounded bg-orange-500 text-slate-950 font-bold text-[10px]">🔥14日內再出(${item.metrics.daysSince !== null ? item.metrics.daysSince + "日" : "≤14日"})</span>` : ""}
-                    ${item.hasGearChange ? `<span class="px-1.5 py-0.2 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 font-bold text-[10px]">🔧更改配備(${item.gearStr})</span>` : ""}
-                    ${item.isConghuaReturn ? `<span class="px-1.5 py-0.2 rounded bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-bold text-[10px]">🏔️從化歸來</span>` : ""}
+                    ${item.metrics.isQuick14d ? `<span class="px-1.5 py-0.5 rounded bg-orange-500 text-slate-950 font-bold text-[10px]">🔥14日內再出(${item.metrics.daysSince !== null ? item.metrics.daysSince + "日" : "≤14日"})</span>` : ""}
+                    ${item.hasGearChange ? `<span class="px-1.5 py-0.5 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/40 font-bold text-[10px]">🔧更改配備(${item.gearStr})</span>` : ""}
+                    ${item.isConghuaReturn ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-bold text-[10px]">🏔️從化歸來</span>` : ""}
                   </div>
-                  <div class="text-xs font-mono font-bold text-amber-300 whitespace-nowrap">勝率 ${item.winProb}% (${item.simWinCount}/1500冠)</div>
+                  <div class="text-[11px] text-slate-400 leading-snug break-words">
+                    ${h.draw}檔 ｜ ${h.jockey.name} / ${h.trainer.name} ｜ ${h.runningStyle}
+                  </div>
                 </div>
-                <div class="text-[11px] text-slate-400 mt-0.5">
-                  ${h.draw}檔 ｜ ${h.jockey.name} / ${h.trainer.name} ｜ ${h.runningStyle}
+                <div class="mt-2 grid grid-cols-2 gap-1.5 font-mono">
+                  <div class="rounded-lg bg-amber-500/10 border border-amber-400/30 px-2.5 py-1.5 flex flex-col">
+                    <span class="text-[10px] text-amber-200/80">🏆 模擬勝率</span>
+                    <div class="flex items-baseline gap-1 flex-wrap">
+                      <strong class="text-sm font-extrabold text-amber-300">${item.winProb}%</strong>
+                      <span class="text-[10px] text-amber-200/70">(${item.simWinCount}/1500冠)</span>
+                    </div>
+                  </div>
+                  <div class="rounded-lg bg-emerald-500/10 border border-emerald-400/30 px-2.5 py-1.5 flex flex-col">
+                    <span class="text-[10px] text-emerald-200/80">🎯 模擬入位率</span>
+                    <div class="flex items-baseline gap-1 flex-wrap">
+                      <strong class="text-sm font-extrabold text-emerald-300">${item.placeProb}%</strong>
+                      <span class="text-[10px] text-emerald-200/70">(${item.simTop3Count}次三甲)</span>
+                    </div>
+                  </div>
                 </div>
                 ${buildCustomBonusBadgesHtml(item)}
-                <div class="mt-1.5 px-2 py-1.5 rounded-lg bg-emerald-950/40 border border-emerald-500/30 space-y-1 text-[11px] font-mono">
-                  <div class="flex items-center justify-between">
-                    <span class="text-slate-300" title="${item.equal126SegmentsTooltip || ''}">⚖️ 預計平磅(126磅)：<strong class="text-sky-300">${item.equal126PredStr}</strong> <span class="text-[10px] text-cyan-300">(均${item.avgPer400Str || "-"}/400m · #${item.equal126Rank}快)</span></span>
+                <div class="mt-2 px-2.5 py-2 rounded-lg bg-emerald-950/40 border border-emerald-500/30 space-y-1 text-[11px] font-mono">
+                  <div class="flex flex-wrap items-center justify-between gap-1">
+                    <span class="text-slate-300" title="${item.equal126SegmentsTooltip || ''}">⚖️ 平磅(126)：<strong class="text-sky-300">${item.equal126PredStr}</strong> <span class="text-[10px] text-cyan-300">(均${item.avgPer400Str || "-"}/400m · #${item.equal126Rank})</span></span>
                     <span class="text-[10px] ${item.raceWeightDeltaSec <= 0 ? 'text-emerald-300' : 'text-rose-300'}">今仗${item.effectiveWeight}磅 (${item.raceWeightDeltaStr})</span>
                   </div>
-                  <div class="flex items-center justify-between border-t border-emerald-500/20 pt-1 gap-1">
+                  <div class="flex flex-wrap items-center justify-between border-t border-emerald-500/20 pt-1 gap-1">
                     <span class="text-emerald-300 font-semibold">⏱️ 本場負磅時間：<strong class="text-amber-300 text-xs">${item.predFinishStr}</strong></span>
-                    <span class="px-1.5 py-0.2 rounded text-[10px] whitespace-nowrap ${item.predTimeRank === 1 ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-emerald-500/20 text-emerald-200 font-semibold'}">全場 #${item.predTimeRank}快 (${item.predTimeDiffStr})</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] ${item.predTimeRank === 1 ? 'bg-amber-500 text-slate-950 font-bold' : 'bg-emerald-500/20 text-emerald-200 font-semibold'}">全場 #${item.predTimeRank}快 (${item.predTimeDiffStr})</span>
                   </div>
                 </div>
-                <div class="mt-1 px-2 py-1 rounded-lg bg-slate-950/80 border border-slate-800/90 flex items-center justify-between text-[11px] font-mono">
-                  <span class="text-amber-300">🔥 上仗末段：<strong>${item.lastSplitStr}</strong> <span class="text-[10px] text-slate-400">(#${item.lastSplitRank}快)</span></span>
+                <div class="mt-1.5 px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800/90 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-[11px] font-mono">
+                  <span class="text-amber-300">🔥 末段：<strong>${item.lastSplitStr}</strong> <span class="text-[10px] text-slate-400">(#${item.lastSplitRank}快)</span></span>
                   <span class="text-sky-300">入Q：<strong>${item.simTop2Count}</strong></span>
-                  <span class="text-emerald-300">三甲：<strong>${item.simTop3Count}</strong></span>
+                  <span class="text-emerald-300">入位：<strong>${item.simTop3Count}</strong> (${item.placeProb}%)</span>
                   <span class="text-purple-300">均：<strong>${item.simAvgRank}</strong></span>
                 </div>
                 <div class="mt-2 pt-2 border-t border-slate-800/80 space-y-1">
@@ -4581,7 +4617,7 @@
             <div class="text-emerald-300 font-bold mb-1">⏱️ 本場負磅預計最快完成時間 Top 3（已含場地讀數修正）</div>
             <div class="text-slate-200 font-mono text-[11px] space-y-0.5">
               ${[...ranked].sort((a, b) => a.predFinishSec - b.predFinishSec).slice(0, 3).map((x, idx) =>
-                `<div>#${idx + 1}快：<strong class="text-amber-300">#${x.horse.no} ${x.horse.name.split(" ")[0]}</strong> (${x.effectiveWeight}磅) ➔ <strong class="text-emerald-300">${x.predFinishStr}</strong> <span class="text-slate-400">[平磅 ${x.equal126PredStr}]</span>${x.isKillHorse ? ` <span class="text-rose-300 font-bold">[🔥博殺+3%分]</span>` : ""}</div>`
+                `<div>#${idx + 1}快：<strong class="text-amber-300">#${x.horse.no} ${x.horse.name.split(" ")[0]}</strong> (${x.effectiveWeight}磅) ➔ <strong class="text-emerald-300">${x.predFinishStr}</strong> <span class="text-slate-400">[平磅 ${x.equal126PredStr}]</span>${x.isKillHorse ? ` <span class="text-rose-300 font-bold">[🔥博殺+7.5%分]</span>` : ""}</div>`
               ).join("")}
             </div>
           </div>
@@ -4626,19 +4662,19 @@
           const cList = (item.cons || []).map(c => `<li class="flex items-start gap-1.5 text-[11px] text-rose-200/90 leading-relaxed"><span class="text-rose-400 font-bold shrink-0">⚠️ 缺點：</span><span>${c}</span></li>`).join("");
 
           return `
-            <div onclick="openDetailModal(${h.no})" class="cursor-pointer rounded-xl border ${borderCls} p-3 hover:border-indigo-400/50 transition flex flex-col justify-between space-y-2">
+            <div onclick="openDetailModal(${h.no})" class="cursor-pointer min-w-0 overflow-hidden rounded-xl border ${borderCls} p-3.5 hover:border-indigo-400/50 transition flex flex-col justify-between space-y-2">
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-800/80 pb-2">
                   <div class="flex items-center gap-1.5">
                     <span class="w-6 h-6 rounded-md bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-xs text-white">${h.no}</span>
                     <span class="font-bold text-xs sm:text-sm text-white">${h.name}</span>
                     ${tagBadge}
-                    ${item.isKillHorse ? `<span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-extrabold text-[10px]">🔥博殺馬(中${item.killHitCount}/4 · 優化評分+3%)</span>` : ""}
+                    ${item.isKillHorse ? `<span class="px-1.5 py-0.5 rounded bg-rose-500 text-white font-extrabold text-[10px]">🔥博殺馬(中${item.killHitCount}/4 · 負磅-6磅 · 優化評分+7.5%)</span>` : ""}
                     ${item.hasGearChange ? `<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-400/40 font-bold text-[10px]">🔧更改配備(${item.gearStr})</span>` : ""}
                     ${item.isConghuaReturn ? `<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 border border-emerald-400/40 font-bold text-[10px]">🏔️從化歸來</span>` : ""}
                   </div>
                   <div class="text-[11px] font-mono text-slate-300">
-                    AI <strong class="text-indigo-300">${item.aiScore}</strong>分 ｜ 勝率 <strong class="text-amber-300">${item.winProb}%</strong> (${item.simWinCount}/1500冠)
+                    AI <strong class="text-indigo-300">${item.aiScore}</strong>分 ｜ 勝率 <strong class="text-amber-300">${item.winProb}%</strong> (${item.simWinCount}/1500冠) ｜ 入位率 <strong class="text-emerald-300">${item.placeProb}%</strong>
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 mt-1.5 font-mono">
@@ -9881,9 +9917,9 @@ jobs:
         const w3 = ranked[2];
         rcStrip.innerHTML = `
           <span class="text-slate-400">本場 AI 推薦三駒速覽：</span>
-          <span onclick="switchMainPage('ai_picks')" class="cursor-pointer px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">🥇 #${w1.horse.no} ${w1.horse.name.split(" ")[0]} (${w1.winProb}%)${w1.isKillHorse ? " 🔥博殺" : ""}</span>
-          <span onclick="switchMainPage('ai_picks')" class="cursor-pointer px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700 font-semibold">🥈 #${w2.horse.no} ${w2.horse.name.split(" ")[0]} (${w2.winProb}%)${w2.isKillHorse ? " 🔥博殺" : ""}</span>
-          ${w3 ? `<span onclick="switchMainPage('ai_picks')" class="cursor-pointer px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/40 font-semibold">🥉 #${w3.horse.no} ${w3.horse.name.split(" ")[0]} (${w3.winProb}%)${w3.isKillHorse ? " 🔥博殺" : ""}</span>` : ""}
+          <span onclick="switchMainPage('ai_picks')" class="cursor-pointer px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">🥇 #${w1.horse.no} ${w1.horse.name.split(" ")[0]} (勝${w1.winProb}% / 入位${w1.placeProb}%)${w1.isKillHorse ? " 🔥博殺" : ""}</span>
+          <span onclick="switchMainPage('ai_picks')" class="cursor-pointer px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700 font-semibold">🥈 #${w2.horse.no} ${w2.horse.name.split(" ")[0]} (勝${w2.winProb}% / 入位${w2.placeProb}%)${w2.isKillHorse ? " 🔥博殺" : ""}</span>
+          ${w3 ? `<span onclick="switchMainPage('ai_picks')" class="cursor-pointer px-2 py-0.5 rounded bg-orange-500/20 text-orange-300 border border-orange-500/40 font-semibold">🥉 #${w3.horse.no} ${w3.horse.name.split(" ")[0]} (勝${w3.winProb}% / 入位${w3.placeProb}%)${w3.isKillHorse ? " 🔥博殺" : ""}</span>` : ""}
         `;
       }
 
@@ -10571,9 +10607,9 @@ jobs:
         q12Pct, pq12Pct, pq13Pct,
         pqScore: pq12Pct * 0.55 + accPct * 0.45,
         qScore: q12Pct * 0.55 + accPct * 0.45,
-        winScore: p1.winProb * 0.60 + accPct * 0.40 + (p1.isKillHorse ? 4 : 0),
+        winScore: p1.winProb * 0.60 + accPct * 0.40 + (p1.isKillHorse ? 10 : 0),
         placeScore: p1.placeProb * 0.65 + accPct * 0.35,
-        value13Score: pq13Pct * 0.50 + (p3.isKillHorse ? 14 : 0) + (p1.isKillHorse ? 6 : 0) + accPct * 0.30
+        value13Score: pq13Pct * 0.50 + (p3.isKillHorse ? 35 : 0) + (p1.isKillHorse ? 15 : 0) + accPct * 0.30
       };
     }
 
