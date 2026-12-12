@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T22:56:45+08:00",
+  "updatedAt": "2026-12-12T23:39:49+08:00",
   "raceDays": [
     {
       "id": "2026-12-13-ST",
@@ -9,7 +9,7 @@
       "venue": "沙田",
       "isVerifiedOfficial": true,
       "isLiveCrawled": true,
-      "syncedAt": "2026-12-12T22:56:18+08:00",
+      "syncedAt": "2026-12-12T23:39:22+08:00",
       "label": "2026-12-13 沙田賽事（GitHub Actions 自動同步 · 共10場）",
       "races": [
         {
